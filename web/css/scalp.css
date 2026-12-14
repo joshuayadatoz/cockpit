@@ -1,0 +1,77 @@
+/* SCALP MODE — additive styles on top of style.css (scalp.html only,
+   except the nav link chip which also appears on index.html). */
+
+/* ---- mode toggle / scalp tag ---- */
+/* scalp.css is only loaded by scalp.html + injected on demand by app.js for
+   the #scalp tab on index.html?data=*data_scalp* */
+.scalp-tag{background:linear-gradient(90deg,var(--amber),var(--green));-webkit-background-clip:text;
+  background-clip:text;color:transparent;font-size:14px}
+.mode-toggle{display:inline-flex;align-items:center;padding:8px 12px;border-radius:10px;
+  border:1px solid var(--line2);background:var(--panel);color:var(--dim);
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;min-height:40px}
+.mode-toggle:hover{color:var(--txt);background:var(--panel2)}
+.tab{border-color:var(--line2)}
+.tab[href*="index.html"]{color:var(--dim)}
+/* hide the generic SCALP link on index.html once the dynamic SCALP VIEW tab exists */
+body.scalp-view .scalp-tab{display:none}
+
+/* ---- data-dir bar ---- */
+.scalp-dirbar{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;
+  color:var(--faint);background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:7px 12px;margin-bottom:12px;flex-wrap:wrap}
+.scalp-dirbar .dir-note{margin-left:auto;color:var(--cyan);font-size:10.5px}
+
+/* ---- fee panel ---- */
+.fee-panel .fee-row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;
+  padding:7px 2px;border-top:1px dashed var(--line);color:var(--dim)}
+.fee-panel .fee-row:first-of-type{border-top:none}
+.fee-panel .fee-row b{font-size:14px}
+.fee-panel .fee-total{border-top:1px solid var(--line2);color:var(--txt)}
+.fee-panel .fee-total b{font-size:16px;font-weight:800}
+.fee-sub{font-size:11.5px;color:var(--faint);margin-top:8px}
+.fee-inline{font-family:var(--mono);font-size:12px;color:var(--faint)}
+
+/* ---- 🤖 why-the-bot-decided block ---- */
+.why-block{margin:10px 14px 12px;border:1px solid var(--line2);border-radius:12px;
+  background:linear-gradient(135deg,#0c1420,#0e131b);padding:11px 12px}
+.hist-card .why-block{margin:12px 0}
+.why-block.closed{border-left:3px solid var(--violet)}
+.why-block.live{border-left:3px solid var(--cyan)}
+.why-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.why-title{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--violet);font-weight:700}
+.why-block.live .why-title{color:var(--cyan)}
+.why-score{font-family:var(--mono);font-size:11px;color:var(--dim);margin-left:auto}
+.why-target{font-family:var(--mono);font-size:11px;color:var(--amber)}
+.why-gain{font-family:var(--mono);font-size:13px;font-weight:800}
+.why-text{font-family:var(--mono);font-size:12.5px;line-height:1.5;color:var(--txt);
+  background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;
+  white-space:pre-wrap;word-break:break-word}
+
+/* signal bars (bidirectional, centre = 0) */
+.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 16px;margin-top:9px}
+.sig-row{display:flex;align-items:center;gap:7px}
+.sig-name{width:76px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--faint);text-align:right}
+.sig-track{flex:1;height:7px;background:var(--bg);border:1px solid var(--line);border-radius:4px;position:relative}
+.sig-mid{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--line2)}
+.sig-fill{position:absolute;top:0;bottom:0;border-radius:3px;min-width:1px}
+.sig-val{width:38px;font-family:var(--mono);font-size:10.5px;font-weight:700;text-align:right}
+
+/* decision components */
+details.comps summary{cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--cyan);
+  padding:7px 0 2px;min-height:30px;list-style:none}
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;padding:5px 2px 3px}
+.comp-kv{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;
+  color:var(--faint);padding:3px 0;border-top:1px dashed var(--line)}
+.comp-kv b{color:var(--dim);font-weight:600}
+
+/* cost line on closed rotations */
+.cost-line{font-family:var(--mono);font-size:12px;color:var(--dim);background:var(--bg);
+  border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:2px;word-break:break-word}
+.cost-line b{color:var(--txt)}
+
+/* scalp position card tweaks */
+.scalp-pos .pos-foot{padding-top:9px}
+@media(min-width:700px){
+  .sig-grid{grid-template-columns:repeat(3,1fr)}
+  .comp-grid{grid-template-columns:repeat(3,1fr)}
+}

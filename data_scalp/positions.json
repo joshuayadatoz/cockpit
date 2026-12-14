@@ -1,0 +1,119 @@
+{
+ "version": 1,
+ "positions": [
+  {
+   "id": "ethereum:0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+   "entry_ts": 1797287142.0627475,
+   "entry_price": 0.07976,
+   "chainId": "ethereum",
+   "tokenAddress": "0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+   "pairAddress": "0x5becf0dbfde730443998018d82d45595b6fc77e881d18a0d37871934fce579e0",
+   "symbol": "wQBT",
+   "tokenName": "Wrapped QBT",
+   "dexId": "uniswap",
+   "url": "https://dexscreener.com/ethereum/0x5becf0dbfde730443998018d82d45595b6fc77e881d18a0d37871934fce579e0",
+   "mode": "scalp",
+   "stake": 25.0,
+   "stake_net": 26.0,
+   "stake_remaining": 26.0,
+   "realised": 0.0,
+   "units": 1.0,
+   "peak_price": 0.07976,
+   "trail_armed": false,
+   "series": {
+    "price": [
+     0.07976
+    ],
+    "vol": [],
+    "buys": [],
+    "sells": [],
+    "ts": [
+     1797287142.0627475
+    ]
+   },
+   "entry_cost_model": {
+    "stake": 25.0,
+    "fee_per_leg": 0.075,
+    "slippage_per_leg": 0.125,
+    "tip_per_leg": 0.3,
+    "legs": 2,
+    "fee_pct_total": 0.006,
+    "slippage_pct_total": 0.01,
+    "pct_cost_total": 0.4,
+    "tip_total": 0.6,
+    "round_trip_total": 1.0,
+    "round_trip_pct_of_stake": 0.04
+   },
+   "cost_paid": 1.0,
+   "last_decision": {
+    "ts": 1797287142.0627475,
+    "action": "hold",
+    "gain": 0.0,
+    "reasoning": "entered; exit engine warms up",
+    "signals": {}
+   },
+   "events": [
+    {
+     "ts": 1797287142.0627475,
+     "type": "entry",
+     "detail": {
+      "source": "auto",
+      "reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 937/620', 'liq>=100k', 'vol>=250k', 'fresh 4.0h', 'fdv<=10M'] liq=$196147 vol24=$705925 buys/sells=937/620",
+      "entry_price": 0.07976,
+      "stake": 25.0,
+      "cost_model": {
+       "stake": 25.0,
+       "fee_per_leg": 0.075,
+       "slippage_per_leg": 0.125,
+       "tip_per_leg": 0.3,
+       "legs": 2,
+       "fee_pct_total": 0.006,
+       "slippage_pct_total": 0.01,
+       "pct_cost_total": 0.4,
+       "tip_total": 0.6,
+       "round_trip_total": 1.0,
+       "round_trip_pct_of_stake": 0.04
+      }
+     }
+    }
+   ],
+   "entry_snapshot": {
+    "priceUsd": 0.07976,
+    "liquidity_usd": 196146.96,
+    "fdv": 167519.0,
+    "volume_h24": 705925.04,
+    "txns_h24_buys": 937,
+    "txns_h24_sells": 620,
+    "pairCreatedAt": 1797272663.0
+   },
+   "lp_baseline": 196146.96,
+   "liq_entry": 196146.96,
+   "top10_entry": null,
+   "dev_baseline": null,
+   "dev_source": "unknown",
+   "lamps": {
+    "1-dev": {
+     "status": "grey",
+     "mode": "GREY",
+     "value": null,
+     "dev_source": "unknown"
+    },
+    "2-lp": {
+     "status": "green",
+     "mode": "LIVE",
+     "value": 196146.96,
+     "prev": null
+    },
+    "3-holders": {
+     "status": "green",
+     "mode": "APPROX",
+     "value": null,
+     "entry_value": null
+    }
+   },
+   "source": "auto",
+   "source_reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 937/620', 'liq>=100k', 'vol>=250k', 'fresh 4.0h', 'fdv<=10M'] liq=$196147 vol24=$705925 buys/sells=937/620",
+   "cex_exit_checked": false
+  }
+ ]
+}

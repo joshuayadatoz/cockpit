@@ -1,0 +1,488 @@
+{
+ "version": 1,
+ "mode": "scalp",
+ "last_cycle_ts": 1797287142.0627475,
+ "cycle_count": 1,
+ "feed_health": {
+  "ds": {
+   "calls": 9,
+   "errors": 0,
+   "last_ok_ts": 1797287151,
+   "last_error": null
+  },
+  "gt_pro": {
+   "calls": 0,
+   "errors": 0,
+   "last_ok_ts": null,
+   "last_error": null,
+   "key_present": false
+  }
+ },
+ "gt_pro_key_present": false,
+ "lamps_mode": "LAMP1 grey / LAMP3 APPROX",
+ "config_echo": {
+  "bankroll_start": 1000,
+  "mode": "scalp",
+  "play_size": 25,
+  "max_positions": 8,
+  "auto_select": true,
+  "max_auto_entries_per_hour": 2,
+  "gt_pro_api_key_env": "CG_PRO_API_KEY",
+  "poll_interval_sec": 3600,
+  "ds_batch_size": 10,
+  "ds_min_seconds_between_calls": 1.1,
+  "gt_min_seconds_between_calls": 4.5,
+  "http_timeout_sec": 20,
+  "user_agent": "cockpit-engine/1.0",
+  "rules": {
+   "ladder": [
+    {
+     "mult": 2.0,
+     "fraction": 0.5
+    },
+    {
+     "mult": 4.0,
+     "fraction": 0.25
+    },
+    {
+     "mult": 10.0,
+     "fraction": 0.15
+    }
+   ],
+   "moonbag_fraction": 0.1,
+   "trail_stop_pct": 0.4,
+   "stake_out_mult": 5.0,
+   "no_2x_hours": 72,
+   "expiry_days": 14,
+   "lamps": {
+    "lp_drain_pct": -0.2,
+    "top10_rise_pts": 5.0,
+    "dev_flag": "any move / holding drop",
+    "approx_liq_shrink_pct": -0.15,
+    "approx_sell_imbalance": 2.0
+   }
+  },
+  "auto_select_filters": {
+   "liquidity_floor_usd": 30000,
+   "liquidity_cap_usd": 5000000,
+   "min_pair_age_hours": 1,
+   "max_pair_age_hours": 72,
+   "min_vol_h24_usd": 50000,
+   "min_buy_sell_ratio_h24": 1.1,
+   "require_boost": false,
+   "max_per_cycle": 3
+  },
+  "data_dir": "C:\\Work\\cockpit\\data_scalp",
+  "scalp": {
+   "play_size": 25,
+   "max_positions": 4,
+   "cycle_seconds": 300,
+   "max_entries_per_cycle": 2,
+   "max_auto_entries_per_hour": 12,
+   "min_score": 2.0,
+   "filters": {
+    "min_pair_age_hours": 1,
+    "max_pair_age_hours": 24,
+    "liquidity_floor_usd": 30000,
+    "liquidity_cap_usd": 2000000,
+    "min_vol_h24_usd": 50000,
+    "min_buy_sell_ratio_h24": 1.1,
+    "require_boost": false,
+    "max_per_cycle": 2
+   },
+   "stop_loss_pct": 0.15,
+   "time_stop_minutes": 30,
+   "time_stop_flat_pct": 0.01,
+   "target_base_pct": 0.08,
+   "target_span_pct": 0.22,
+   "target_floor_pct": 0.03,
+   "target_ceiling_pct": 0.4,
+   "trail_arm_pct": 0.1,
+   "trail_drawdown_pct": 0.35,
+   "fade_ror_pct": 0.02,
+   "history_len": 20,
+   "evals_per_signal": 2,
+   "min_evals": 2,
+   "fee_drag_horizon_evals": 4,
+   "fee_drag_margin": 0.5,
+   "weights": {
+    "momentum": 1.0,
+    "pressure": 0.6,
+    "dist_from_peak": 0.8,
+    "volume_trend": 0.4,
+    "age": 0.4
+   },
+   "norms": {
+    "momentum": 0.05,
+    "pressure": 1.0,
+    "dist_from_peak": 0.25,
+    "volume_trend": 2.0,
+    "age_minutes": 120
+   },
+   "costs": {
+    "dex_fee_pct_per_leg": 0.003,
+    "slippage_pct_per_leg": 0.005,
+    "tip_gbp_per_leg": 0.3
+   }
+  }
+ },
+ "bankroll": 940.06,
+ "auto_entry_ts": [
+  1797283593.514332,
+  1797283642.258785,
+  1797283953.0921304,
+  1797283953.0921304,
+  1797284263.855004,
+  1797284263.855004,
+  1797287142.0627475
+ ],
+ "log_entry": {
+  "ts": 1797287142.0627475,
+  "iso": "2026-12-14T22:25:42Z",
+  "cycle": 1,
+  "mode": "scalp",
+  "positions": [
+   {
+    "id": "ethereum:0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+    "symbol": "wQBT",
+    "price": 0.07976,
+    "mult": 0.8223,
+    "peak": 0.097,
+    "age_min": 48.0,
+    "trail_armed": false,
+    "evals": 2,
+    "actions": [
+     "STOP-LOSS: -17.8% vs entry \u2264 \u221215% (peak 0.097, age 48min) \u2014 cut and rotate"
+    ],
+    "target_pct": 0.15,
+    "score": -0.5181
+   },
+   {
+    "id": "solana:2Ts79qFEV7drBzp4Ya7qs8EKkr7fkTgNXiVdFEaNpump",
+    "symbol": "SI",
+    "price": 1.507e-06,
+    "mult": 0.0053,
+    "peak": 0.0002845,
+    "age_min": 48.0,
+    "trail_armed": false,
+    "evals": 2,
+    "actions": [
+     "STOP-LOSS: -99.5% vs entry \u2264 \u221215% (peak 0.0002845, age 48min) \u2014 cut and rotate"
+    ],
+    "target_pct": 0.15,
+    "score": -0.4446
+   }
+  ],
+  "entries": [
+   {
+    "id": "ethereum:0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+    "symbol": "wQBT",
+    "source": "auto",
+    "reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 937/620', 'liq>=100k', 'vol>=250k', 'fresh 4.0h', 'fdv<=10M'] liq=$196147 vol24=$705925 buys/sells=937/620",
+    "entry_price": 0.07976,
+    "cost_model": {
+     "stake": 25.0,
+     "fee_per_leg": 0.075,
+     "slippage_per_leg": 0.125,
+     "tip_per_leg": 0.3,
+     "legs": 2,
+     "fee_pct_total": 0.006,
+     "slippage_pct_total": 0.01,
+     "pct_cost_total": 0.4,
+     "tip_total": 0.6,
+     "round_trip_total": 1.0,
+     "round_trip_pct_of_stake": 0.04
+    }
+   }
+  ],
+  "closes": [
+   {
+    "id": "ethereum:0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+    "symbol": "wQBT",
+    "reason": "stop-loss",
+    "close_price": 0.07976,
+    "gain": -0.1777,
+    "hold_min": 48.0,
+    "reasoning": "STOP-LOSS: -17.8% vs entry \u2264 \u221215% (peak 0.097, age 48min) \u2014 cut and rotate",
+    "pnl": -6.072206,
+    "fees_paid": 1.628907,
+    "cost_model": {
+     "round_trip": {
+      "stake": 25.0,
+      "fee_per_leg": 0.075,
+      "slippage_per_leg": 0.125,
+      "tip_per_leg": 0.3,
+      "legs": 2,
+      "fee_pct_total": 0.006,
+      "slippage_pct_total": 0.01,
+      "pct_cost_total": 0.4,
+      "tip_total": 0.6,
+      "round_trip_total": 1.0,
+      "round_trip_pct_of_stake": 0.04
+     },
+     "entry_paid": 1.0,
+     "exit_paid": 0.628907,
+     "total_paid": 1.628907
+    }
+   },
+   {
+    "id": "solana:2Ts79qFEV7drBzp4Ya7qs8EKkr7fkTgNXiVdFEaNpump",
+    "symbol": "SI",
+    "reason": "stop-loss",
+    "close_price": 1.507e-06,
+    "gain": -0.9947,
+    "hold_min": 48.0,
+    "reasoning": "STOP-LOSS: -99.5% vs entry \u2264 \u221215% (peak 0.0002845, age 48min) \u2014 cut and rotate",
+    "pnl": -26.169693,
+    "fees_paid": 1.302119,
+    "cost_model": {
+     "round_trip": {
+      "stake": 25.0,
+      "fee_per_leg": 0.075,
+      "slippage_per_leg": 0.125,
+      "tip_per_leg": 0.3,
+      "legs": 2,
+      "fee_pct_total": 0.006,
+      "slippage_pct_total": 0.01,
+      "pct_cost_total": 0.4,
+      "tip_total": 0.6,
+      "round_trip_total": 1.0,
+      "round_trip_pct_of_stake": 0.04
+     },
+     "entry_paid": 1.0,
+     "exit_paid": 0.302119,
+     "total_paid": 1.302119
+    }
+   }
+  ],
+  "auto_select": [
+   {
+    "id": "ethereum:0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+    "symbol": "wQBT",
+    "entered": true,
+    "why": [
+     "buy-skew 937/620",
+     "liq>=100k",
+     "vol>=250k",
+     "fresh 4.0h",
+     "fdv<=10M"
+    ]
+   },
+   {
+    "id": "solana:28rgHHYdJznK3w8dRRBBqPgsgRWfPuvf2LDw6B2ipump",
+    "symbol": "FREN",
+    "entered": false,
+    "why": [
+     "liq 0 < floor 30000"
+    ]
+   },
+   {
+    "id": "solana:2Ts79qFEV7drBzp4Ya7qs8EKkr7fkTgNXiVdFEaNpump",
+    "symbol": "SI",
+    "entered": false,
+    "why": [
+     "liq 1739 < floor 30000"
+    ]
+   },
+   {
+    "id": "solana:276TTqowWNndJMpheqxFLvdhamSdhCUtCsW5Pxq8nHYX",
+    "symbol": "MAGNET",
+    "entered": false,
+    "why": [
+     "liq 0 < floor 30000",
+     "vol24 17640 < 50000"
+    ]
+   },
+   {
+    "id": "solana:6BJPH8VNVP7PkUMExiiUS6pz6ZVC1pkse4pvU5gRpump",
+    "symbol": "PQC",
+    "entered": false,
+    "why": [
+     "liq 5644 < floor 30000",
+     "age 1.0h outside 1-24h"
+    ]
+   },
+   {
+    "id": "solana:E6cdUGjrtDN3v5zE1cS2ukvfqvP4JmeM7mA8NqMAUJ7b",
+    "symbol": "ENDEX",
+    "entered": false,
+    "why": [
+     "liq 0 < floor 30000",
+     "vol24 15394 < 50000"
+    ]
+   },
+   {
+    "id": "solana:F9b1WdM5vBivjay9rJDeea3hWpiuZrncqVyPRiVDpump",
+    "symbol": "DRKT",
+    "entered": false,
+    "why": [
+     "liq 10194 < floor 30000"
+    ]
+   },
+   {
+    "id": "solana:Qs37PWxDELar6hguZk5yo7Tp1rmaPUrxbZ9b2U6pump",
+    "symbol": "HAMX",
+    "entered": false,
+    "why": [
+     "age 0.4h outside 1-24h"
+    ]
+   },
+   {
+    "id": "ethereum:0xc4F84C12599817e39b0D30454266c40aA0760e38",
+    "symbol": "KOOKA",
+    "entered": false,
+    "why": [
+     "liq 0 < floor 30000",
+     "vol24 18397 < 50000"
+    ]
+   },
+   {
+    "id": "solana:6g8Qo7TBjxCyy4tzpPkdMuKo6NbdQWHQ5uwqMqNipump",
+    "symbol": "BOGLINS",
+    "entered": false,
+    "why": [
+     "liq 7080 < floor 30000",
+     "age 55.2h outside 1-24h",
+     "vol24 2482 < 50000"
+    ]
+   },
+   {
+    "id": "solana:BxJhwDbGf3PkHeNk6pbuZmjfD4sypLWfEB5V6Nkgpump",
+    "symbol": "TrenchWrap",
+    "entered": false,
+    "why": [
+     "liq 0 < floor 30000",
+     "age 145.8h outside 1-24h",
+     "vol24 6478 < 50000"
+    ]
+   },
+   {
+    "id": "bsc:0xC35e3869639E94F78Df7B0f364F699CA4FDf7777",
+    "symbol": "bInscription",
+    "entered": false,
+    "why": [
+     "liq 12837 < floor 30000"
+    ]
+   },
+   {
+    "id": "ethereum:0x54BB59dBEfF11cedE784Eaf3E672440C0495BE86",
+    "symbol": "RUNETH",
+    "entered": false,
+    "why": [
+     "liq 3971 < floor 30000",
+     "vol24 22236 < 50000"
+    ]
+   },
+   {
+    "id": "solana:4QqLKEN7XtthD3Ug9F32n16NgWMaKGE69bC1hBRWpump",
+    "symbol": "Rise",
+    "entered": false,
+    "why": [
+     "liq 2264 < floor 30000",
+     "age 0.5h outside 1-24h",
+     "buy/sell 1.03 < 1.1"
+    ]
+   },
+   {
+    "id": "solana:59UVan4VydCJZUcXnbeaSNeAu6boizENB9iKrKagpump",
+    "symbol": "YOKE",
+    "entered": false,
+    "why": [
+     "liq 0 < floor 30000",
+     "age 0.5h outside 1-24h",
+     "vol24 10015 < 50000",
+     "buy/sell 0.64 < 1.1"
+    ]
+   },
+   {
+    "id": "solana:5o84YapLYeiFujURZe6ACbhp4KtiCSNUPNdK1sNKpump",
+    "symbol": "LAST",
+    "entered": false,
+    "why": [
+     "liq 13153 < floor 30000"
+    ]
+   },
+   {
+    "id": "solana:7BkrR6ys9eEpW9JPetT7YyYiS58d4cZD7PhvEYGr1Q8K",
+    "symbol": "Dax",
+    "entered": false,
+    "why": [
+     "liq 2957 < floor 30000"
+    ]
+   },
+   {
+    "id": "solana:9yzeeFKkRxmDvRaQ9SW5mFDFYtP1o4zYGQfw8vz2pump",
+    "symbol": "entropy",
+    "entered": false,
+    "why": [
+     "liq 2234 < floor 30000"
+    ]
+   },
+   {
+    "id": "solana:AVikxjuUBT3FDE7wAkv95iGuhx6XVfqdZY45WvMWpump",
+    "symbol": "FULCRUM",
+    "entered": false,
+    "why": [
+     "liq 0 < floor 30000",
+     "vol24 2144 < 50000"
+    ]
+   },
+   {
+    "id": "solana:Be5q5zY2j7FGh5uwDfcdvxz5v7agfj8oWXNGXq5Cpump",
+    "symbol": "ket",
+    "entered": false,
+    "why": [
+     "liq 0 < floor 30000",
+     "age 1.0h outside 1-24h",
+     "vol24 37258 < 50000"
+    ]
+   },
+   {
+    "id": "solana:Bf5tvZxrSoneZBtYaLXPRJi4msUeMbJypCB48UHWRxdw",
+    "symbol": "TERRAZZO",
+    "entered": false,
+    "why": [
+     "liq 0 < floor 30000",
+     "vol24 35390 < 50000"
+    ]
+   },
+   {
+    "id": "solana:BjZboRV3wbLRcrNhYxix3RnkTXAqht9WXw1oou293MwA",
+    "symbol": "Phantom",
+    "entered": false,
+    "why": [
+     "liq 5079 < floor 30000"
+    ]
+   },
+   {
+    "id": "solana:Do6GzF6d5uMmVuLaKGqkzyjxmtpLybi9dLfBhyK2pump",
+    "symbol": "MONOLITH",
+    "entered": false,
+    "why": [
+     "liq 0 < floor 30000",
+     "age 0.5h outside 1-24h",
+     "vol24 36259 < 50000"
+    ]
+   },
+   {
+    "id": "solana:GX4mL8sVDJdCLtcvpTiaGGsCjxpQ9EY1foD1yMDACNXu",
+    "symbol": "ANN",
+    "entered": false,
+    "why": [
+     "liq 1369 < floor 30000",
+     "buy/sell 1.09 < 1.1"
+    ]
+   },
+   {
+    "id": "solana:HxKZ81JZepBDs56cfLZ5zJWyaqxAsbyRVB3qsHNiQHxf",
+    "symbol": "Neo",
+    "entered": false,
+    "why": [
+     "liq 3803 < floor 30000",
+     "buy/sell 0.71 < 1.1"
+    ]
+   }
+  ],
+  "notes": []
+ }
+}

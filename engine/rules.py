@@ -437,3 +437,410 @@ def evaluate_position(pos: dict, obs: dict, now: float, cfg: dict,
         mult = price / pos["entry_price"] if pos["entry_price"] else 0.0
         actions.append(f"no action ({mult:.2f}x, next rung: {pos['next_rung']})")
     return {"position": pos, "closed": None, "actions": actions, "events": events}
+
+
+# ================================================================== SCALP MODE
+# SCALP MODE (Rung 1) — pure functions, no network/files. Engine supplies prices;
+# tests supply synthetic series. Math documented in docs/SCALP_DESIGN.md.
+#
+# Position dict (scalp) carries, in addition to the shared fields above:
+#   mode, stake_net (£ all-in incl entry cost), series {price[], vol[], buys[],
+#   sells[], ts[]}, trail_armed, entry_cost_model, last_decision.
+
+
+def _clip(x, lo=-1.0, hi=1.0):
+    return max(lo, min(hi, x))
+
+
+def scalp_play_size(cfg: dict) -> float:
+    return float(cfg.get("scalp", {}).get("play_size", cfg.get("play_size", 25.0)))
+
+
+def scalp_cost_breakdown(cfg: dict) -> dict:
+    """One round-trip cost model at stake S (default: scalp play size).
+
+    round_trip = (fee% + slip%) × S × 2 legs + tip £ × 2 legs.
+    The % legs apply on BOTH entry and exit against the stake.
+    """
+    sc = cfg.get("scalp", {})
+    c = sc.get("costs", {})
+    s = scalp_play_size(cfg)
+    fee = float(c.get("dex_fee_pct_per_leg", 0.003))
+    slip = float(c.get("slippage_pct_per_leg", 0.005))
+    tip = float(c.get("tip_gbp_per_leg", 0.30))
+    pct_per_leg = (fee + slip) * s
+    legs = 2
+    total = pct_per_leg * legs + tip * legs
+    return {
+        "stake": round(s, 2),
+        "fee_per_leg": round(s * fee, 6),
+        "slippage_per_leg": round(s * slip, 6),
+        "tip_per_leg": round(tip, 6),
+        "legs": legs,
+        "fee_pct_total": round(fee * legs, 6),
+        "slippage_pct_total": round(slip * legs, 6),
+        "pct_cost_total": round(pct_per_leg * legs, 6),
+        "tip_total": round(tip * legs, 6),
+        "round_trip_total": round(total, 6),
+        "round_trip_pct_of_stake": round(total / s, 6) if s else 0.0,
+    }
+
+
+def make_scalp_position(token: dict, cfg: dict, now: float, source: str,
+                        reason: str, gt_info: dict | None = None) -> dict:
+    """Build a fresh scalp position. Buys £play_size at token['priceUsd'];
+    entry cost model applied immediately (stake_net = stake + round-trip cost)."""
+    sc = cfg["scalp"]
+    base = make_position(token, cfg, now, source=source, reason=reason,
+                         gt_info=gt_info)  # shared shape; ladder fields ride along unused
+    entry_cost = scalp_cost_breakdown(cfg)
+    pos = {
+        "id": base["id"],
+        "entry_ts": now,
+        "entry_price": base["entry_price"],
+        "chainId": token["chainId"],
+        "tokenAddress": token["tokenAddress"],
+        "pairAddress": token["pairAddress"],
+        "symbol": token.get("symbol"),
+        "tokenName": token.get("tokenName"),
+        "dexId": token.get("dexId"),
+        "url": token.get("url"),
+        "mode": "scalp",
+        "stake": float(sc["play_size"]),
+        "stake_net": round(float(sc["play_size"]) + entry_cost["round_trip_total"], 6),
+        "stake_remaining": round(float(sc["play_size"]) + entry_cost["round_trip_total"], 6),
+        "realised": 0.0,
+        "units": 1.0,
+        "peak_price": base["entry_price"],
+        "trail_armed": False,
+        "series": {"price": [base["entry_price"]],
+                   "vol": [], "buys": [], "sells": [], "ts": [now]},
+        "entry_cost_model": entry_cost,
+        "cost_paid": entry_cost["round_trip_total"],
+        "last_decision": {"ts": now, "action": "hold", "gain": 0.0,
+                          "reasoning": "entered; exit engine warms up", "signals": {}},
+        "events": [{"ts": now, "type": "entry", "detail": {
+            "source": source, "reason": reason, "entry_price": base["entry_price"],
+            "stake": float(sc["play_size"]), "cost_model": entry_cost}}],
+        "entry_snapshot": base["entry_snapshot"],
+        "lp_baseline": token.get("liquidity_usd"),
+        "liq_entry": token.get("liquidity_usd"),
+        "top10_entry": base["top10_entry"],
+        "dev_baseline": base["dev_baseline"],
+        "dev_source": base["dev_source"],
+        "lamps": base["lamps"],
+        "source": source,
+        "source_reason": reason,
+        "cex_exit_checked": False,
+    }
+    return pos
+
+
+def scalp_push_metrics(pos: dict, obs: dict, now: float, cfg: dict) -> dict:
+    """Append this cycle's price/volume/txns observation to the position's
+    metric series (bounded by scalp.history_len). Called EVERY eval, even
+    no-price ones (price point skipped; ts/vol still pushed when known)."""
+    sc = cfg["scalp"]
+    n = int(sc.get("history_len", 20))
+    s = pos["series"]
+    price = obs.get("price")
+    if price is not None and price > 0:
+        if price > pos["peak_price"]:
+            pos["peak_price"] = price
+        s["price"].append(price)
+        if len(s["price"]) > n:
+            del s["price"][:-n]
+        s["ts"].append(now)
+        s["vol"].append(obs.get("volume_h1"))
+        s["buys"].append(obs.get("txns_h1_buys"))
+        s["sells"].append(obs.get("txns_h1_sells"))
+        for k in ("vol", "buys", "sells", "ts"):
+            if len(s[k]) > n:
+                del s[k][:-n]
+    return s["price"][-1] if s["price"] else None
+
+
+def scalp_signals(pos: dict, now: float, cfg: dict) -> dict:
+    """Compute the raw dynamic-exit signals from the accumulated series.
+
+    All signals are normalised toward [−1, +1] (age toward [−1, 0]) unless
+    noted. Returns the signals dict (also embedded in the decision).
+    """
+    sc = cfg["scalp"]
+    norms = sc["norms"]
+    k = max(1, int(sc.get("evals_per_signal", 2)))
+    s = pos["series"]
+    prices = s["price"]
+    cur = prices[-1] if prices else None
+    entry = pos["entry_price"]
+    gain = (cur / entry - 1.0) if cur and entry else 0.0
+    # rate-of-rise: % move over the LAST `k` steps (the fast window). The
+    # window is capped at the available points so it always reflects the most
+    # recent price action (entry→first-eval anchors are excluded once the
+    # series is longer than the window). Works from the 2nd eval on.
+    ror = None
+    if len(prices) >= 2:
+        span = min(k + 1, len(prices))  # k steps back needs k+1 points
+        base_i = -span
+        if prices[base_i]:
+            ror = cur / prices[base_i] - 1.0
+    # volatility: ATR-like — mean abs % step over the whole series (needs ≥3 pts).
+    atr = None
+    if len(prices) >= 3:
+        steps = [abs(prices[i] / prices[i - 1] - 1.0) for i in range(1, len(prices))
+                 if prices[i - 1]]
+        if steps:
+            atr = sum(steps) / len(steps)
+    # pressure: buy/sell txns ratio over the same fast window.
+    buys = [b for b in s["buys"][-k:] if b is not None]
+    sells = [x for x in s["sells"][-k:] if x is not None]
+    pressure_ratio = None
+    if buys and sells:
+        pressure_ratio = sum(buys) / float(sum(sells))
+    # volume trend: last h1 volume vs mean of the prior evals (all but the
+    # newest), so a flat series reads 0 and a genuine ramp reads positive.
+    vol_trend = None
+    vols = [v for v in s["vol"] if v is not None]
+    if len(vols) >= 3:
+        prior = vols[:-1]
+        mean_prior = sum(prior) / len(prior)
+        if mean_prior > 0:
+            vol_trend = vols[-1] / mean_prior - 1.0
+    # distance from recent peak (fraction below peak, 0..1). When the position
+    # is AT its peak (dist ≈ 0) the signal is neutral 0 — not an automatic −1
+    # (that would punish every riding position for being at the highs).
+    peak = pos["peak_price"]
+    dist = (peak - cur) / peak if (cur and peak and peak > 0) else 0.0
+    # age of the move (minutes since entry).
+    age_min = max(0.0, (now - pos["entry_ts"]) / 60.0)
+    # normalise.
+    mom = _clip(ror / float(norms["momentum"])) if ror is not None else 0.0
+    if pressure_ratio is not None:
+        skew = (pressure_ratio - 1.0) / max(1e-9, float(norms["pressure"]))
+        pres = _clip(skew)
+    else:
+        pres = 0.0
+    dp = _clip(dist / float(norms["dist_from_peak"]))
+    dist_sig = 0.0 if dist <= 1e-9 else -dp  # at peak → 0; below peak → −1
+    vt = _clip(vol_trend / float(norms["volume_trend"])) if vol_trend is not None else 0.0
+    age_sig = -_clip(age_min / float(norms["age_minutes"]), 0.0, 1.0)
+    return {
+        "ror": ror, "atr": atr, "pressure_ratio": pressure_ratio,
+        "vol_trend": vol_trend, "dist_from_peak": dist, "age_min": age_min,
+        "gain": gain, "peak": peak,
+        "signals": {"momentum": round(mom, 4), "pressure": round(pres, 4),
+                    "dist_from_peak": round(dist_sig, 4),
+                    "volume_trend": round(vt, 4), "age": round(age_sig, 4)},
+        "raw": {"ror": ror, "atr": atr, "pressure_ratio": pressure_ratio,
+                "vol_trend": vol_trend, "dist_from_peak": dist, "age_min": age_min},
+    }
+
+
+def scalp_exit_decision(pos: dict, market_state: dict, cfg: dict) -> dict:
+    """⭐ THE DYNAMIC EXIT. Pure decision function (no mutation).
+
+    market_state = scalp_signals() output for this position + eval:
+        {'gain', 'peak', 'signals': {...}, 'raw': {...}, 'ror', 'atr', ...}
+    pos must carry: entry_price, entry_ts, peak_price, trail_armed,
+    series (for warm-up length), events (unused).
+
+    Math (docs/SCALP_DESIGN.md):
+      score  = Σ wᵢ·sᵢ / Σ wᵢ           (w default momentum 1.0, pressure 0.6,
+                                         dist-from-peak 0.8, vol-trend 0.4, age 0.4)
+      target = clamp(base + span·score, floor, ceiling)   (0.08 ± 0.22·score,
+                                         bounds [0.03, 0.40])
+      fee-drag veto: when gain < target, expected remaining move (recent
+      rate-of-rise extrapolated over horizon evals) must beat round-trip cost
+      × (1 + margin), else take now.
+    Check order: stop-loss → time-stop → trail-close (armed) → take-profit →
+    fee-drag veto → hold.
+
+    Returns {'action', 'target_pct', 'reasoning', 'signals', 'components'}.
+    """
+    sc = cfg["scalp"]
+    w = sc["weights"]
+    sig = market_state.get("signals") or {}
+    raw = market_state.get("raw") or {}
+    gain = market_state.get("gain", 0.0)
+    peak = market_state.get("peak", pos["peak_price"])
+    prices = pos["series"].get("price") or []
+    # Defensive: the trail compares against the series max (the engine tracks
+    # peak_price on every push; this keeps the pure function self-contained).
+    if prices:
+        peak = max(peak, max(prices))
+    n_evals = len(prices)
+    age_min = raw.get("age_min") or (market_state.get("age_min", 0.0))
+    ror = market_state.get("ror")
+    cost = scalp_cost_breakdown(cfg)
+
+    # ---- weighted composite score (weights sum-normalised).
+    names = ("momentum", "pressure", "dist_from_peak", "volume_trend", "age")
+    wsum = sum(float(w.get(nm, 0.0)) for nm in names) or 1.0
+    score = sum(float(w.get(nm, 0.0)) * float(sig.get(nm, 0.0)) for nm in names) / wsum
+
+    # ---- take-profit target from score.
+    base = float(sc["target_base_pct"]) + float(sc["target_span_pct"]) * score
+    target = max(float(sc["target_floor_pct"]),
+                 min(float(sc["target_ceiling_pct"]), base))
+
+    def dec(action, reasoning, target_pct=None, extra=None):
+        out = {"ts": market_state.get("ts"), "action": action,
+               "target_pct": round(target_pct if target_pct is not None else target, 6),
+               "gain": round(gain, 6), "score": round(score, 4),
+               "signals": dict(sig),
+               "components": {
+                   "ror": ror, "atr": market_state.get("atr"),
+                   "pressure_ratio": market_state.get("pressure_ratio"),
+                   "vol_trend": market_state.get("vol_trend"),
+                   "dist_from_peak": market_state.get("dist_from_peak"),
+                   "age_min": age_min, "peak": peak,
+                   "round_trip_cost": cost["round_trip_total"],
+               }}
+        if extra:
+            out["components"].update(extra)
+        out["reasoning"] = reasoning
+        return out
+
+    # ---- 0. warm-up: too few evals to judge (entry cycle etc.).
+    if n_evals < max(2, int(sc.get("min_evals", 2))):
+        return dec("hold", f"warm-up: only {n_evals} eval(s) recorded "
+                           f"(need {int(sc.get('min_evals', 2))}) — holding, target {target*100:.1f}%")
+
+    # ---- 1. trail-close: armed (peak gain ≥ trail_arm_pct) and price fell
+    # trail_drawdown_pct off the peak. Checked FIRST so a collapse from an
+    # armed peak trails out on its MERITS ("rode to +20%, gave back 35%")
+    # instead of being mislabelled a stop-loss — the give-back story is the
+    # product, and it outranks the time-stop and the fee-drag veto below.
+    arm = float(sc["trail_arm_pct"])
+    dd = float(sc["trail_drawdown_pct"])
+    peak_gain = (peak / pos["entry_price"] - 1.0) if pos["entry_price"] else 0.0
+    armed = bool(pos.get("trail_armed")) or peak_gain >= arm
+    cur_price = prices[-1] if prices else None
+    trail_floor = peak * (1.0 - dd) if peak > 0 else None
+    if armed and trail_floor is not None and cur_price is not None \
+            and cur_price <= trail_floor:
+        return dec("trail-close",
+                   f"TRAIL-CLOSE: peak was {peak_gain*100:+.1f}% (armed ≥ +{arm*100:.0f}%), "
+                   f"price {cur_price:g} ≤ peak {peak:g}×(1−{dd*100:.0f}%)={trail_floor:g} — "
+                   f"give-back {((peak-cur_price)/peak)*100:.1f}%, take {gain*100:+.1f}%", gain)
+
+    # ---- 2. stop-loss: gain <= −stop_loss_pct (and the trail didn't claim it).
+    sl = float(sc["stop_loss_pct"])
+    if gain <= -sl:
+        return dec("stop-loss",
+                   f"STOP-LOSS: {gain*100:+.1f}% vs entry ≤ −{sl*100:.0f}% "
+                   f"(peak {peak:g}, age {age_min:.0f}min) — cut and rotate", sl)
+
+    # ---- 3. time-stop: no progress after N minutes.
+    tsm = float(sc["time_stop_minutes"]) * 60.0
+    flat = float(sc["time_stop_flat_pct"])
+    if age_min >= tsm / 60.0 and gain < flat:
+        return dec("time-stop",
+                   f"TIME-STOP: age {age_min:.0f}min ≥ {tsm/60.0:.0f}min with gain "
+                   f"{gain*100:+.1f}% < +{flat*100:.0f}% (no progress) — rotate out", flat)
+
+    # ---- 4. take-profit: gain ≥ score-derived target.
+    if gain >= target:
+        return dec("take-profit",
+                   f"TAKE-PROFIT: gain {gain*100:+.1f}% ≥ dynamic target "
+                   f"{target*100:+.1f}% (score {score:+.2f} — mom {sig.get('momentum', 0):+.2f}, "
+                   f"press {sig.get('pressure', 0):+.2f}, dist {sig.get('dist_from_peak', 0):+.2f}, "
+                   f"vol {sig.get('volume_trend', 0):+.2f}, age {sig.get('age', 0):+.2f}) — take it",
+                   target)
+
+    # ---- 5. fee-drag veto: still below target, but the expected remaining move
+    # won't cover the round-trip toll → take now anyway.
+    k = max(1, int(sc.get("evals_per_signal", 2)))
+    horizon = max(1, int(sc.get("fee_drag_horizon_evals", 4)))
+    margin = float(sc.get("fee_drag_margin", 0.5))
+    expected = None
+    if ror is not None:
+        # ror spans `span` steps (the last min(k, n−1) evals); scale the recent
+        # drift to the horizon in evals, linearly.
+        prices_now = pos["series"].get("price") or []
+        span = float(max(1, min(k, len(prices_now) - 1)))
+        expected = ror * (float(horizon) / span)  # linear extrapolation of recent drift
+    if expected is not None:
+        hurdle = cost["round_trip_total"] / float(sc["play_size"]) * (1.0 + margin)
+        remaining = target - gain
+        if remaining > 0 and expected < hurdle:
+            return dec("take-profit",
+                       f"FEE-DRAG VETO: expected remaining move ~{expected*100:+.1f}% "
+                       f"(recent {ror*100:+.1f}%/{k} evals × horizon {horizon}) < round-trip "
+                       f"toll {hurdle*100:.1f}% (cost {cost['round_trip_total']:.2f} on £"
+                       f"{sc['play_size']:.0f} +{margin*100:.0f}% margin) — remaining upside "
+                       f"doesn't pay the toll, take {gain*100:+.1f}% vs target {target*100:+.1f}%",
+                       target, {"expected_remaining": expected, "fee_hurdle": hurdle,
+                                "remaining_to_target": remaining})
+
+    # ---- 6. hold.
+    ror_txt = f"{ror*100:+.1f}%" if ror is not None else "n/a"
+    return dec("hold",
+               f"HOLD: {gain*100:+.1f}% vs dynamic target {target*100:+.1f}% "
+               f"(score {score:+.2f}; rate-of-rise {ror_txt}) — "
+               f"momentum intact, cost {cost['round_trip_total']:.2f}/rotation")
+
+
+def scalp_close_position(pos: dict, price: float, decision: dict, now: float,
+                         cfg: dict) -> dict:
+    """Close a scalp position at `price`. Net math:
+
+      gross_value = stake × (price / entry_price)
+      exit_cost   = round_trip_total × (fee+slip share) scaled on gross value
+                    + tips  (tips are FIXED £; the % share rides the value)
+      pnl         = gross_value − stake − exit_cost − pos['cost_paid']
+    where cost_paid is the entry-side share of the round trip booked at entry
+    (stake_net = stake + entry share). plan_result is the FLAME record;
+    hold_result would have been: hold 1 unit, pay the same costs.
+    """
+    sc = cfg["scalp"]
+    stake = float(pos["stake"])
+    close_mult = price / pos["entry_price"] if pos["entry_price"] else 0.0
+    gross_value = stake * close_mult
+    rt = scalp_cost_breakdown(cfg)
+    # Exit leg costs: the % components scale with the exit value; tips are fixed.
+    exit_pct_cost = rt["pct_cost_total"] * close_mult
+    exit_tip = rt["tip_total"] / 2.0  # exit leg tips only
+    exit_cost = exit_pct_cost + exit_tip
+    # Entry-side share already paid (booked at entry into cost_paid).
+    entry_share = rt["pct_cost_total"] / 2.0 + rt["tip_total"] / 2.0
+    pnl = gross_value - stake - exit_cost - pos.get("cost_paid", entry_share)
+    hold_value = gross_value
+    hold_pnl = hold_value - stake - rt["round_trip_total"]  # same round trip, held
+    rec = dict(pos)
+    rec["close_ts"] = now
+    rec["close_price"] = price
+    rec["close_reason"] = decision["action"]  # take-profit|stop-loss|time-stop|trail-close
+    rec["close_mult"] = close_mult
+    rec["exit_reasoning"] = decision.get("reasoning")
+    rec["exit_decision"] = decision
+    rec["cost_model"] = {
+        "round_trip": rt,
+        "entry_paid": round(pos.get("cost_paid", entry_share), 6),
+        "exit_paid": round(exit_cost, 6),
+        "total_paid": round(pos.get("cost_paid", entry_share) + exit_cost, 6),
+    }
+    rec["plan_result"] = {
+        "realised": round(pos.get("realised", 0.0), 6),
+        "gross_value": round(gross_value, 6),
+        "cost": round(stake, 6),
+        "fees_paid": round(pos.get("cost_paid", entry_share) + exit_cost, 6),
+        "pnl": round(pnl, 6),
+        "multiple": round(close_mult, 6),
+        "win": pnl > 0,
+    }
+    rec["hold_result"] = {
+        "hold_value": round(hold_value, 6),
+        "cost": round(stake, 6),
+        "fees_paid": rt["round_trip_total"],
+        "pnl": round(hold_pnl, 6),
+        "multiple": round(close_mult, 6),
+        "win": hold_pnl > 0,
+    }
+    rec["events"] = list(pos.get("events", [])) + [
+        {"ts": now, "type": "close", "reason": decision["action"],
+         "price": price, "reasoning": decision.get("reasoning"),
+         "decision": decision}]
+    rec.pop("cex_exit_checked", None)
+    rec.pop("last_decision", None)
+    return rec

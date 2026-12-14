@@ -2,120 +2,24 @@
  "version": 1,
  "positions": [
   {
-   "id": "solana:6RLhPtPZGED9sdiwCKzhug6rej2tsL69rcPh4JHKK7cY",
-   "entry_ts": 1797263327.7964153,
-   "entry_price": 0.0531,
+   "id": "solana:8RinAUyF2GWjXWKn825STramYj5PN1ZJArJRLtkypump",
+   "entry_ts": 1797272521.8704758,
+   "entry_price": 0.0002551,
    "chainId": "solana",
-   "tokenAddress": "6RLhPtPZGED9sdiwCKzhug6rej2tsL69rcPh4JHKK7cY",
-   "pairAddress": "GaDLUkaMH1XG784V1kny54BJnSHkrWuxESDsJ9kSEZ1f",
-   "symbol": "POPCAT",
-   "tokenName": "POPCAT",
-   "dexId": "orca",
-   "url": "https://dexscreener.com/solana/gadlukamh1xg784v1kny54bjnshkrwuxesdsj9ksez1f",
-   "stake": 25.0,
-   "units": 1.0,
-   "stake_remaining": 25.0,
-   "realised": 0.0,
-   "peak_price": 0.0531,
-   "fired_rungs": [],
-   "stake_out": false,
-   "trail_armed": false,
-   "ladder": [
-    {
-     "mult": 2.0,
-     "fraction": 0.5,
-     "label": "r1-at-2x"
-    },
-    {
-     "mult": 4.0,
-     "fraction": 0.25,
-     "label": "r2-at-4x"
-    },
-    {
-     "mult": 10.0,
-     "fraction": 0.15,
-     "label": "r3-at-10x"
-    }
-   ],
-   "moonbag_fraction": 0.1,
-   "trail_stop_pct": 0.4,
-   "stake_out_mult": 5.0,
-   "no_2x_hours": 72.0,
-   "expiry_days": 14.0,
-   "day_counter": 0.04073238315681616,
-   "next_rung": "r1-at-2x",
-   "events": [
-    {
-     "ts": 1797263327.7964153,
-     "type": "entry",
-     "detail": {
-      "source": "manual",
-      "reason": "manual search 'popcat' \u2192 highest-liq pair",
-      "entry_price": 0.0531,
-      "stake": 25.0
-     }
-    }
-   ],
-   "lamps": {
-    "1-dev": {
-     "status": "grey",
-     "mode": "GREY",
-     "value": null,
-     "dev_source": "unknown"
-    },
-    "2-lp": {
-     "status": "green",
-     "mode": "LIVE",
-     "value": 212407381.22,
-     "prev": 212407381.22,
-     "delta": 0.0
-    },
-    "3-holders": {
-     "status": "green",
-     "mode": "APPROX",
-     "value": null,
-     "entry_value": null,
-     "approx": {
-      "sell_imbalance": 1.3333333333333333,
-      "liq_shrink_vs_entry": 0.0
-     }
-    }
-   },
-   "entry_snapshot": {
-    "priceUsd": 0.0531,
-    "liquidity_usd": 212407381.22,
-    "fdv": 53101645015.0,
-    "volume_h24": 26.0,
-    "txns_h24_buys": 3,
-    "txns_h24_sells": 4,
-    "pairCreatedAt": 1779702193.0
-   },
-   "lp_baseline": 212407381.22,
-   "liq_entry": 212407381.22,
-   "top10_entry": null,
-   "dev_baseline": null,
-   "dev_source": "unknown",
-   "source": "manual",
-   "source_reason": "manual search 'popcat' \u2192 highest-liq pair",
-   "cex_exit_checked": false
-  },
-  {
-   "id": "solana:Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH",
-   "entry_ts": 1797266819.6993406,
-   "entry_price": 0.0001874,
-   "chainId": "solana",
-   "tokenAddress": "Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH",
-   "pairAddress": "37s7buoxFucBkXhBUVAkmQsHbeFWr89prKguytrRnb1B",
-   "symbol": "BDOG",
-   "tokenName": "ANONYMOUS DOG",
+   "tokenAddress": "8RinAUyF2GWjXWKn825STramYj5PN1ZJArJRLtkypump",
+   "pairAddress": "6g2xFqrfHWJ8rXRG6vDhUey6vSzZryPuLELzZfDc2CHa",
+   "symbol": "BEIGHTS",
+   "tokenName": "weights.btc",
    "dexId": "pumpswap",
-   "url": "https://dexscreener.com/solana/37s7buoxfucbkxhbuvakmqshbefwr89prkguytrrnb1b",
+   "url": "https://dexscreener.com/solana/6g2xfqrfhwj8rxrg6vdhuey6vszzrypulelzzfdc2cha",
    "stake": 25.0,
-   "units": 1.0,
-   "stake_remaining": 25.0,
-   "realised": 0.0,
-   "peak_price": 0.0001874,
-   "fired_rungs": [],
+   "units": 0.5,
+   "stake_remaining": 12.5,
+   "realised": 12.5,
+   "peak_price": 0.0006,
+   "fired_rungs": [
+    "r1-at-2x"
+   ],
    "stake_out": false,
    "trail_armed": false,
    "ladder": [
@@ -140,18 +44,27 @@
    "stake_out_mult": 5.0,
    "no_2x_hours": 72.0,
    "expiry_days": 14.0,
-   "day_counter": 0.0003168400404629884,
-   "next_rung": "r1-at-2x",
+   "day_counter": 0.16667046524584295,
+   "next_rung": "r2-at-4x",
    "events": [
     {
-     "ts": 1797266819.6993406,
+     "ts": 1797272521.8704758,
      "type": "entry",
      "detail": {
       "source": "auto",
-      "reason": "feed=profiles score=2.0 reasons=['vol>=250k', 'fresh 1.5h', 'fdv<=10M'] liq=$38241 vol24=$748142 buys/sells=8250/6667",
-      "entry_price": 0.0001874,
+      "reason": "feed=profiles score=3.0 reasons=['buy-skew 29258/3910', 'vol>=250k', 'fresh 1.5h', 'fdv<=10M'] liq=$32305 vol24=$552592 buys/sells=29258/3910",
+      "entry_price": 0.0002551,
       "stake": 25.0
      }
+    },
+    {
+     "ts": 1797279722.0254161,
+     "type": "rung",
+     "rung": "r1-at-2x",
+     "mult": 2.0,
+     "fraction": 0.5,
+     "price": 0.0005596,
+     "gain": 12.5
     }
    ],
    "lamps": {
@@ -164,9 +77,9 @@
     "2-lp": {
      "status": "green",
      "mode": "LIVE",
-     "value": 38240.66,
-     "prev": 38240.66,
-     "delta": 0.0
+     "value": 49747.78,
+     "prev": 51088.62,
+     "delta": -0.02624537519314485
     },
     "3-holders": {
      "status": "green",
@@ -174,26 +87,125 @@
      "value": null,
      "entry_value": null,
      "approx": {
-      "note": "entry-cycle baseline, not judged"
+      "sell_imbalance": 0.2106032233972312,
+      "liq_shrink_vs_entry": 0.5399172091183262
      }
     }
    },
    "entry_snapshot": {
-    "priceUsd": 0.0001874,
-    "liquidity_usd": 38240.66,
-    "fdv": 187484.0,
-    "volume_h24": 748141.82,
-    "txns_h24_buys": 8250,
-    "txns_h24_sells": 6667,
-    "pairCreatedAt": 1797261556.0
+    "priceUsd": 0.0002551,
+    "liquidity_usd": 32305.49,
+    "fdv": 255061.0,
+    "volume_h24": 552592.3,
+    "txns_h24_buys": 29258,
+    "txns_h24_sells": 3910,
+    "pairCreatedAt": 1797267292.0
    },
-   "lp_baseline": 38240.66,
-   "liq_entry": 38240.66,
+   "lp_baseline": 49747.78,
+   "liq_entry": 32305.49,
    "top10_entry": null,
    "dev_baseline": null,
    "dev_source": "unknown",
    "source": "auto",
-   "source_reason": "feed=profiles score=2.0 reasons=['vol>=250k', 'fresh 1.5h', 'fdv<=10M'] liq=$38241 vol24=$748142 buys/sells=8250/6667",
+   "source_reason": "feed=profiles score=3.0 reasons=['buy-skew 29258/3910', 'vol>=250k', 'fresh 1.5h', 'fdv<=10M'] liq=$32305 vol24=$552592 buys/sells=29258/3910",
+   "cex_exit_checked": false
+  },
+  {
+   "id": "ethereum:0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+   "entry_ts": 1797284221.8606164,
+   "entry_price": 0.0965,
+   "chainId": "ethereum",
+   "tokenAddress": "0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+   "pairAddress": "0x5becf0dbfde730443998018d82d45595b6fc77e881d18a0d37871934fce579e0",
+   "symbol": "wQBT",
+   "tokenName": "Wrapped QBT",
+   "dexId": "uniswap",
+   "url": "https://dexscreener.com/ethereum/0x5becf0dbfde730443998018d82d45595b6fc77e881d18a0d37871934fce579e0",
+   "stake": 25.0,
+   "units": 1.0,
+   "stake_remaining": 25.0,
+   "realised": 0.0,
+   "peak_price": 0.0965,
+   "fired_rungs": [],
+   "stake_out": false,
+   "trail_armed": false,
+   "ladder": [
+    {
+     "mult": 2.0,
+     "fraction": 0.5,
+     "label": "r1-at-2x"
+    },
+    {
+     "mult": 4.0,
+     "fraction": 0.25,
+     "label": "r2-at-4x"
+    },
+    {
+     "mult": 10.0,
+     "fraction": 0.15,
+     "label": "r3-at-10x"
+    }
+   ],
+   "moonbag_fraction": 0.1,
+   "trail_stop_pct": 0.4,
+   "stake_out_mult": 5.0,
+   "no_2x_hours": 72.0,
+   "expiry_days": 14.0,
+   "day_counter": 0.0312539126917168,
+   "next_rung": "r1-at-2x",
+   "events": [
+    {
+     "ts": 1797284221.8606164,
+     "type": "entry",
+     "detail": {
+      "source": "auto",
+      "reason": "feed=profiles score=4.0 reasons=['buy-skew 911/589', 'liq>=100k', 'vol>=250k', 'fresh 3.2h', 'fdv<=10M'] liq=$215751 vol24=$683168 buys/sells=911/589",
+      "entry_price": 0.0965,
+      "stake": 25.0
+     }
+    }
+   ],
+   "lamps": {
+    "1-dev": {
+     "status": "grey",
+     "mode": "GREY",
+     "value": null,
+     "dev_source": "unknown"
+    },
+    "2-lp": {
+     "status": "green",
+     "mode": "LIVE",
+     "value": 196146.96,
+     "prev": 205490.45,
+     "delta": -0.04546921766923971
+    },
+    "3-holders": {
+     "status": "green",
+     "mode": "APPROX",
+     "value": null,
+     "entry_value": null,
+     "approx": {
+      "sell_imbalance": 0.6616862326574173,
+      "liq_shrink_vs_entry": -0.09086313720809781
+     }
+    }
+   },
+   "entry_snapshot": {
+    "priceUsd": 0.0965,
+    "liquidity_usd": 215750.75,
+    "fdv": 202678.0,
+    "volume_h24": 683167.9,
+    "txns_h24_buys": 911,
+    "txns_h24_sells": 589,
+    "pairCreatedAt": 1797272663.0
+   },
+   "lp_baseline": 196146.96,
+   "liq_entry": 215750.75,
+   "top10_entry": null,
+   "dev_baseline": null,
+   "dev_source": "unknown",
+   "source": "auto",
+   "source_reason": "feed=profiles score=4.0 reasons=['buy-skew 911/589', 'liq>=100k', 'vol>=250k', 'fresh 3.2h', 'fdv<=10M'] liq=$215751 vol24=$683168 buys/sells=911/589",
    "cex_exit_checked": false
   }
  ]

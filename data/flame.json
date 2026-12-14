@@ -1,6 +1,6 @@
 {
  "version": 1,
- "bankroll": 950.0,
+ "bankroll": 987.5,
  "sparkline": [
   {
    "ts": 1797263327.7964153,
@@ -17,23 +17,95 @@
   {
    "ts": 1797266847.07432,
    "bankroll": 950.0
+  },
+  {
+   "ts": 1797270422.579052,
+   "bankroll": 975.0
+  },
+  {
+   "ts": 1797272521.8704758,
+   "bankroll": 925.0
+  },
+  {
+   "ts": 1797273421.8821094,
+   "bankroll": 925.0
+  },
+  {
+   "ts": 1797274321.8264184,
+   "bankroll": 950.0
+  },
+  {
+   "ts": 1797275221.9107924,
+   "bankroll": 950.0
+  },
+  {
+   "ts": 1797276121.8784735,
+   "bankroll": 925.0
+  },
+  {
+   "ts": 1797277021.9279704,
+   "bankroll": 925.0
+  },
+  {
+   "ts": 1797277922.0123835,
+   "bankroll": 925.0
+  },
+  {
+   "ts": 1797278822.2212043,
+   "bankroll": 925.0
+  },
+  {
+   "ts": 1797279722.0254161,
+   "bankroll": 950.0
+  },
+  {
+   "ts": 1797280622.1223736,
+   "bankroll": 950.0
+  },
+  {
+   "ts": 1797281522.5936885,
+   "bankroll": 950.0
+  },
+  {
+   "ts": 1797282422.0041473,
+   "bankroll": 1000.0
+  },
+  {
+   "ts": 1797283322.0663488,
+   "bankroll": 1012.5
+  },
+  {
+   "ts": 1797284221.8606164,
+   "bankroll": 962.5
+  },
+  {
+   "ts": 1797285122.308808,
+   "bankroll": 962.5
+  },
+  {
+   "ts": 1797286021.9704401,
+   "bankroll": 987.5
+  },
+  {
+   "ts": 1797286922.198673,
+   "bankroll": 987.5
   }
  ],
  "stats": {
   "positions_open": 2,
-  "positions_closed": 2,
-  "wins": 1,
-  "losses": 1,
-  "win_rate": 0.5,
-  "avg_multiple_won": 1.0009,
-  "avg_loss_pnl": -8.7398,
+  "positions_closed": 9,
+  "wins": 2,
+  "losses": 7,
+  "win_rate": 0.2222,
+  "avg_multiple_won": 1.0556,
+  "avg_loss_pnl": -9.151,
   "biggest_catch": {
-   "symbol": "$WIF",
-   "multiple": 1.0009
+   "symbol": "\u725b\u56de",
+   "multiple": 1.1103
   },
   "plan_vs_hold": {
-   "plan_total_pnl": -8.7173,
-   "hold_total_pnl": -8.7173
+   "plan_total_pnl": -62.6555,
+   "hold_total_pnl": -61.2763
   }
  }
 }

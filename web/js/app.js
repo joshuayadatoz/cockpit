@@ -106,8 +106,10 @@ async function fetchLog() {
   return out; // oldest first
 }
 
-/* resolve data dir: override > localStorage > ../data/ (auto-fallback ./data/) */
+/* resolve data dir: override > localStorage > ../data/ (auto-fallback ./data/)
+   scalp.html sets window.SCALP_PAGE → scalp.js's scalpDataDir() wins. */
 function resolveDataDir() {
+  if (window.SCALP_PAGE && typeof scalpDataDir === 'function') return scalpDataDir();
   return DATA_DIR_OVERRIDE || localStorage.getItem('cockpit.dataDir') || '../data/';
 }
 async function loadData() {
@@ -195,7 +197,7 @@ function startLivePoll() {
 }
 
 /* ---------- router ---------- */
-const PAGES = ['flame', 'positions', 'watchlist', 'log'];
+const PAGES = ['flame', 'positions', 'watchlist', 'log', 'scalp'];
 function showPage(name) {
   if (!PAGES.includes(name)) name = 'flame';
   S.page = name;
@@ -601,6 +603,7 @@ function renderAll() {
   renderPositions();
   renderWatchlist();
   renderLog();
+  if (typeof renderScalp === 'function') renderScalp(); // scalp.js loaded (scalp.html or #scalp tab)
   const st = $('#stamp');
   st.textContent = (S.lastRender ? new Date(S.lastRender).toISOString().slice(11, 16) + 'Z' : '') + ' · ' + S.dataDir;
 }
@@ -616,8 +619,44 @@ async function refresh(manual) {
   }
 }
 
+/* ---------- SCALP tab on the ladder page ---------- */
+/* scalp.html's toggle links here as index.html?data=<scalpDir> → ?data= already
+   points the whole app at the scalp data dir; renderScalp (scalp.js, loaded on
+   demand) renders a SCALP section under FLAME. */
+function ensureScalpScript(cb) {
+  if (typeof renderScalp === 'function') { cb(); return; }
+  const s = document.createElement('script');
+  s.src = 'js/scalp.js';
+  s.onload = () => { try { cb(); } catch (e) { console.warn('[cockpit] scalp render:', e); } };
+  s.onerror = () => console.warn('[cockpit] scalp.js failed to load');
+  document.head.appendChild(s);
+}
+
 /* ---------- boot ---------- */
 document.addEventListener('DOMContentLoaded', () => {
+  /* scalp mode toggle: ?data= pointing at a scalp dir → add the SCALP tab */
+  const dd = (DATA_DIR_OVERRIDE || '').replace(/\/+$/, '');
+  if (dd.endsWith('data_scalp')) {
+    document.body.classList.add('scalp-view');
+    const link = document.querySelector('link[href="css/scalp.css"]');
+    if (!link) {
+      const l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = 'css/scalp.css';
+      document.head.appendChild(l);
+    }
+    const tab = document.createElement('a');
+    tab.className = 'tab';
+    tab.dataset.page = 'scalp';
+    tab.href = '#scalp';
+    tab.textContent = '⚡ SCALP VIEW';
+    $('.tabs').appendChild(tab);
+    const sec = document.createElement('section');
+    sec.id = 'page-scalp';
+    sec.className = 'page';
+    $('main').appendChild(sec);
+    tab.addEventListener('click', () => showPage('scalp'));
+    ensureScalpScript(() => renderScalp());
+  }
   document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => showPage(t.dataset.page)));
   window.addEventListener('hashchange', route);
   $('#refresh-btn').addEventListener('click', () => refresh(true));

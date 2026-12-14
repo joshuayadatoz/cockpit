@@ -1,12 +1,12 @@
 {
  "version": 1,
- "last_cycle_ts": 1797266847.07432,
+ "last_cycle_ts": 1797286922.198673,
  "cycle_count": 1,
  "feed_health": {
   "ds": {
-   "calls": 9,
+   "calls": 10,
    "errors": 0,
-   "last_ok_ts": 1797266855,
+   "last_ok_ts": 1797286932,
    "last_error": null
   },
   "gt_pro": {
@@ -21,6 +21,7 @@
  "lamps_mode": "LAMP1 grey / LAMP3 APPROX",
  "config_echo": {
   "bankroll_start": 1000,
+  "mode": "ladder",
   "play_size": 25,
   "max_positions": 8,
   "auto_select": true,
@@ -70,25 +71,77 @@
    "require_boost": false,
    "max_per_cycle": 3
   },
-  "data_dir": "data"
+  "data_dir": "data",
+  "scalp": {
+   "play_size": 25,
+   "max_positions": 4,
+   "cycle_seconds": 300,
+   "max_entries_per_cycle": 2,
+   "max_auto_entries_per_hour": 12,
+   "min_score": 2.0,
+   "filters": {
+    "min_pair_age_hours": 1,
+    "max_pair_age_hours": 24,
+    "liquidity_floor_usd": 30000,
+    "liquidity_cap_usd": 2000000,
+    "min_vol_h24_usd": 50000,
+    "min_buy_sell_ratio_h24": 1.1,
+    "require_boost": false,
+    "max_per_cycle": 2
+   },
+   "stop_loss_pct": 0.15,
+   "time_stop_minutes": 30,
+   "time_stop_flat_pct": 0.01,
+   "target_base_pct": 0.08,
+   "target_span_pct": 0.22,
+   "target_floor_pct": 0.03,
+   "target_ceiling_pct": 0.4,
+   "trail_arm_pct": 0.1,
+   "trail_drawdown_pct": 0.35,
+   "fade_ror_pct": 0.02,
+   "history_len": 20,
+   "evals_per_signal": 2,
+   "min_evals": 2,
+   "fee_drag_horizon_evals": 4,
+   "fee_drag_margin": 0.5,
+   "weights": {
+    "momentum": 1.0,
+    "pressure": 0.6,
+    "dist_from_peak": 0.8,
+    "volume_trend": 0.4,
+    "age": 0.4
+   },
+   "norms": {
+    "momentum": 0.05,
+    "pressure": 1.0,
+    "dist_from_peak": 0.25,
+    "volume_trend": 2.0,
+    "age_minutes": 120
+   },
+   "costs": {
+    "dex_fee_pct_per_leg": 0.003,
+    "slippage_pct_per_leg": 0.005,
+    "tip_gbp_per_leg": 0.3
+   }
+  }
  },
- "bankroll": 950.0,
+ "bankroll": 987.5,
  "auto_entry_ts": [
-  1797263327.7964153,
-  1797266819.6993406
+  1797284221.8606164,
+  1797284221.8606164
  ],
  "log_entry": {
-  "ts": 1797266847.07432,
-  "iso": "2026-12-14T16:47:27Z",
+  "ts": 1797286922.198673,
+  "iso": "2026-12-14T22:22:02Z",
   "cycle": 1,
   "positions": [
    {
-    "id": "solana:6RLhPtPZGED9sdiwCKzhug6rej2tsL69rcPh4JHKK7cY",
-    "symbol": "POPCAT",
-    "price": 0.0531,
-    "mult": 1.0,
-    "peak": 0.0531,
-    "day": 0.04,
+    "id": "ethereum:0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+    "symbol": "wQBT",
+    "price": 0.07976,
+    "mult": 0.8265,
+    "peak": 0.0965,
+    "day": 0.03,
     "next_rung": "r1-at-2x",
     "lamps": {
      "1-dev": "grey",
@@ -96,24 +149,24 @@
      "3-holders": "green"
     },
     "actions": [
-     "no action (1.00x, next rung: r1-at-2x)"
+     "no action (0.83x, next rung: r1-at-2x)"
     ]
    },
    {
-    "id": "solana:Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH",
-    "symbol": "BDOG",
-    "price": 0.0001874,
-    "mult": 1.0,
-    "peak": 0.0001874,
-    "day": 0.0,
-    "next_rung": "r1-at-2x",
+    "id": "solana:8RinAUyF2GWjXWKn825STramYj5PN1ZJArJRLtkypump",
+    "symbol": "BEIGHTS",
+    "price": 0.0005719,
+    "mult": 2.2419,
+    "peak": 0.0006,
+    "day": 0.17,
+    "next_rung": "r2-at-4x",
     "lamps": {
      "1-dev": "grey",
      "2-lp": "green",
      "3-holders": "green"
     },
     "actions": [
-     "no action (1.00x, next rung: r1-at-2x)"
+     "no action (2.24x, next rung: r2-at-4x)"
     ]
    }
   ],

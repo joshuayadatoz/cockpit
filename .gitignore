@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 data/run.log
 data/_emptytest_*/
+data_scalp/run.log
