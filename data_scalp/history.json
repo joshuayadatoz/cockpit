@@ -1334,6 +1334,1126 @@
     "multiple": 0.005297,
     "win": false
    }
+  },
+  {
+   "id": "ethereum:0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+   "entry_ts": 1797287142.0627475,
+   "entry_price": 0.07976,
+   "chainId": "ethereum",
+   "tokenAddress": "0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+   "pairAddress": "0x5becf0dbfde730443998018d82d45595b6fc77e881d18a0d37871934fce579e0",
+   "symbol": "wQBT",
+   "tokenName": "Wrapped QBT",
+   "dexId": "uniswap",
+   "url": "https://dexscreener.com/ethereum/0x5becf0dbfde730443998018d82d45595b6fc77e881d18a0d37871934fce579e0",
+   "mode": "scalp",
+   "stake": 25.0,
+   "stake_net": 26.0,
+   "stake_remaining": 26.0,
+   "realised": 0.0,
+   "units": 1.0,
+   "peak_price": 0.07976,
+   "trail_armed": false,
+   "series": {
+    "price": [
+     0.07976,
+     0.07751
+    ],
+    "vol": [
+     31992.19
+    ],
+    "buys": [
+     37
+    ],
+    "sells": [
+     35
+    ],
+    "ts": [
+     1797287142.0627475,
+     1797287356.413306
+    ]
+   },
+   "entry_cost_model": {
+    "stake": 25.0,
+    "fee_per_leg": 0.075,
+    "slippage_per_leg": 0.125,
+    "tip_per_leg": 0.3,
+    "legs": 2,
+    "fee_pct_total": 0.006,
+    "slippage_pct_total": 0.01,
+    "pct_cost_total": 0.4,
+    "tip_total": 0.6,
+    "round_trip_total": 1.0,
+    "round_trip_pct_of_stake": 0.04
+   },
+   "cost_paid": 1.0,
+   "events": [
+    {
+     "ts": 1797287142.0627475,
+     "type": "entry",
+     "detail": {
+      "source": "auto",
+      "reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 937/620', 'liq>=100k', 'vol>=250k', 'fresh 4.0h', 'fdv<=10M'] liq=$196147 vol24=$705925 buys/sells=937/620",
+      "entry_price": 0.07976,
+      "stake": 25.0,
+      "cost_model": {
+       "stake": 25.0,
+       "fee_per_leg": 0.075,
+       "slippage_per_leg": 0.125,
+       "tip_per_leg": 0.3,
+       "legs": 2,
+       "fee_pct_total": 0.006,
+       "slippage_pct_total": 0.01,
+       "pct_cost_total": 0.4,
+       "tip_total": 0.6,
+       "round_trip_total": 1.0,
+       "round_trip_pct_of_stake": 0.04
+      }
+     }
+    },
+    {
+     "ts": 1797287356.413306,
+     "type": "eval",
+     "action": "take-profit",
+     "price": 0.07751,
+     "reasoning": "FEE-DRAG VETO: expected remaining move ~-11.3% (recent -2.8%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take -2.8% vs target +3.7%"
+    },
+    {
+     "ts": 1797287356.413306,
+     "type": "close",
+     "reason": "take-profit",
+     "price": 0.07751,
+     "reasoning": "FEE-DRAG VETO: expected remaining move ~-11.3% (recent -2.8%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take -2.8% vs target +3.7%",
+     "decision": {
+      "ts": 1797287356.413306,
+      "action": "take-profit",
+      "target_pct": 0.036543,
+      "gain": -0.02821,
+      "score": -0.1975,
+      "signals": {
+       "momentum": -0.5642,
+       "pressure": 0.0571,
+       "dist_from_peak": -0.1128,
+       "volume_trend": 0.0,
+       "age": -0.0298
+      },
+      "components": {
+       "ror": -0.02820962888666001,
+       "atr": null,
+       "pressure_ratio": 1.0571428571428572,
+       "vol_trend": null,
+       "dist_from_peak": 0.028209628886660006,
+       "age_min": 3.572509308656057,
+       "peak": 0.07976,
+       "round_trip_cost": 1.0,
+       "expected_remaining": -0.11283851554664004,
+       "fee_hurdle": 0.06,
+       "remaining_to_target": 0.06475275388666002
+      },
+      "reasoning": "FEE-DRAG VETO: expected remaining move ~-11.3% (recent -2.8%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take -2.8% vs target +3.7%"
+     }
+    }
+   ],
+   "entry_snapshot": {
+    "priceUsd": 0.07976,
+    "liquidity_usd": 196146.96,
+    "fdv": 167519.0,
+    "volume_h24": 705925.04,
+    "txns_h24_buys": 937,
+    "txns_h24_sells": 620,
+    "pairCreatedAt": 1797272663.0
+   },
+   "lp_baseline": 196146.96,
+   "liq_entry": 196146.96,
+   "top10_entry": null,
+   "dev_baseline": null,
+   "dev_source": "unknown",
+   "lamps": {
+    "1-dev": {
+     "status": "grey",
+     "mode": "GREY",
+     "value": null,
+     "dev_source": "unknown"
+    },
+    "2-lp": {
+     "status": "green",
+     "mode": "LIVE",
+     "value": 196146.96,
+     "prev": null
+    },
+    "3-holders": {
+     "status": "green",
+     "mode": "APPROX",
+     "value": null,
+     "entry_value": null
+    }
+   },
+   "source": "auto",
+   "source_reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 937/620', 'liq>=100k', 'vol>=250k', 'fresh 4.0h', 'fdv<=10M'] liq=$196147 vol24=$705925 buys/sells=937/620",
+   "close_ts": 1797287356.413306,
+   "close_price": 0.07751,
+   "close_reason": "take-profit",
+   "close_mult": 0.97179037111334,
+   "exit_reasoning": "FEE-DRAG VETO: expected remaining move ~-11.3% (recent -2.8%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take -2.8% vs target +3.7%",
+   "exit_decision": {
+    "ts": 1797287356.413306,
+    "action": "take-profit",
+    "target_pct": 0.036543,
+    "gain": -0.02821,
+    "score": -0.1975,
+    "signals": {
+     "momentum": -0.5642,
+     "pressure": 0.0571,
+     "dist_from_peak": -0.1128,
+     "volume_trend": 0.0,
+     "age": -0.0298
+    },
+    "components": {
+     "ror": -0.02820962888666001,
+     "atr": null,
+     "pressure_ratio": 1.0571428571428572,
+     "vol_trend": null,
+     "dist_from_peak": 0.028209628886660006,
+     "age_min": 3.572509308656057,
+     "peak": 0.07976,
+     "round_trip_cost": 1.0,
+     "expected_remaining": -0.11283851554664004,
+     "fee_hurdle": 0.06,
+     "remaining_to_target": 0.06475275388666002
+    },
+    "reasoning": "FEE-DRAG VETO: expected remaining move ~-11.3% (recent -2.8%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take -2.8% vs target +3.7%"
+   },
+   "cost_model": {
+    "round_trip": {
+     "stake": 25.0,
+     "fee_per_leg": 0.075,
+     "slippage_per_leg": 0.125,
+     "tip_per_leg": 0.3,
+     "legs": 2,
+     "fee_pct_total": 0.006,
+     "slippage_pct_total": 0.01,
+     "pct_cost_total": 0.4,
+     "tip_total": 0.6,
+     "round_trip_total": 1.0,
+     "round_trip_pct_of_stake": 0.04
+    },
+    "entry_paid": 1.0,
+    "exit_paid": 0.688716,
+    "total_paid": 1.688716
+   },
+   "plan_result": {
+    "realised": 0.0,
+    "gross_value": 24.294759,
+    "cost": 25.0,
+    "fees_paid": 1.688716,
+    "pnl": -2.393957,
+    "multiple": 0.97179,
+    "win": false
+   },
+   "hold_result": {
+    "hold_value": 24.294759,
+    "cost": 25.0,
+    "fees_paid": 1.0,
+    "pnl": -1.705241,
+    "multiple": 0.97179,
+    "win": false
+   }
+  },
+  {
+   "id": "ethereum:0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+   "entry_ts": 1797287356.413306,
+   "entry_price": 0.07751,
+   "chainId": "ethereum",
+   "tokenAddress": "0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+   "pairAddress": "0x5becf0dbfde730443998018d82d45595b6fc77e881d18a0d37871934fce579e0",
+   "symbol": "wQBT",
+   "tokenName": "Wrapped QBT",
+   "dexId": "uniswap",
+   "url": "https://dexscreener.com/ethereum/0x5becf0dbfde730443998018d82d45595b6fc77e881d18a0d37871934fce579e0",
+   "mode": "scalp",
+   "stake": 25.0,
+   "stake_net": 26.0,
+   "stake_remaining": 26.0,
+   "realised": 0.0,
+   "units": 1.0,
+   "peak_price": 0.07769,
+   "trail_armed": false,
+   "series": {
+    "price": [
+     0.07751,
+     0.07769
+    ],
+    "vol": [
+     30584.22
+    ],
+    "buys": [
+     34
+    ],
+    "sells": [
+     36
+    ],
+    "ts": [
+     1797287356.413306,
+     1797287582.3090389
+    ]
+   },
+   "entry_cost_model": {
+    "stake": 25.0,
+    "fee_per_leg": 0.075,
+    "slippage_per_leg": 0.125,
+    "tip_per_leg": 0.3,
+    "legs": 2,
+    "fee_pct_total": 0.006,
+    "slippage_pct_total": 0.01,
+    "pct_cost_total": 0.4,
+    "tip_total": 0.6,
+    "round_trip_total": 1.0,
+    "round_trip_pct_of_stake": 0.04
+   },
+   "cost_paid": 1.0,
+   "events": [
+    {
+     "ts": 1797287356.413306,
+     "type": "entry",
+     "detail": {
+      "source": "auto",
+      "reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 937/621', 'liq>=100k', 'vol>=250k', 'fresh 4.1h', 'fdv<=10M'] liq=$193363 vol24=$707317 buys/sells=937/621",
+      "entry_price": 0.07751,
+      "stake": 25.0,
+      "cost_model": {
+       "stake": 25.0,
+       "fee_per_leg": 0.075,
+       "slippage_per_leg": 0.125,
+       "tip_per_leg": 0.3,
+       "legs": 2,
+       "fee_pct_total": 0.006,
+       "slippage_pct_total": 0.01,
+       "pct_cost_total": 0.4,
+       "tip_total": 0.6,
+       "round_trip_total": 1.0,
+       "round_trip_pct_of_stake": 0.04
+      }
+     }
+    },
+    {
+     "ts": 1797287582.3090389,
+     "type": "eval",
+     "action": "take-profit",
+     "price": 0.07769,
+     "reasoning": "FEE-DRAG VETO: expected remaining move ~+0.9% (recent +0.2%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +0.2% vs target +8.0%"
+    },
+    {
+     "ts": 1797287582.3090389,
+     "type": "close",
+     "reason": "take-profit",
+     "price": 0.07769,
+     "reasoning": "FEE-DRAG VETO: expected remaining move ~+0.9% (recent +0.2%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +0.2% vs target +8.0%",
+     "decision": {
+      "ts": 1797287582.3090389,
+      "action": "take-profit",
+      "target_pct": 0.080033,
+      "gain": 0.002322,
+      "score": 0.0002,
+      "signals": {
+       "momentum": 0.0464,
+       "pressure": -0.0556,
+       "dist_from_peak": 0.0,
+       "volume_trend": 0.0,
+       "age": -0.0314
+      },
+      "components": {
+       "ror": 0.002322280996000403,
+       "atr": null,
+       "pressure_ratio": 0.9444444444444444,
+       "vol_trend": null,
+       "dist_from_peak": 0.0,
+       "age_min": 3.7649288813273114,
+       "peak": 0.07769,
+       "round_trip_cost": 1.0,
+       "expected_remaining": 0.009289123984001613,
+       "fee_hurdle": 0.06,
+       "remaining_to_target": 0.0777107190039996
+      },
+      "reasoning": "FEE-DRAG VETO: expected remaining move ~+0.9% (recent +0.2%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +0.2% vs target +8.0%"
+     }
+    }
+   ],
+   "entry_snapshot": {
+    "priceUsd": 0.07751,
+    "liquidity_usd": 193363.33,
+    "fdv": 162798.0,
+    "volume_h24": 707316.86,
+    "txns_h24_buys": 937,
+    "txns_h24_sells": 621,
+    "pairCreatedAt": 1797272663.0
+   },
+   "lp_baseline": 193363.33,
+   "liq_entry": 193363.33,
+   "top10_entry": null,
+   "dev_baseline": null,
+   "dev_source": "unknown",
+   "lamps": {
+    "1-dev": {
+     "status": "grey",
+     "mode": "GREY",
+     "value": null,
+     "dev_source": "unknown"
+    },
+    "2-lp": {
+     "status": "green",
+     "mode": "LIVE",
+     "value": 193363.33,
+     "prev": null
+    },
+    "3-holders": {
+     "status": "green",
+     "mode": "APPROX",
+     "value": null,
+     "entry_value": null
+    }
+   },
+   "source": "auto",
+   "source_reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 937/621', 'liq>=100k', 'vol>=250k', 'fresh 4.1h', 'fdv<=10M'] liq=$193363 vol24=$707317 buys/sells=937/621",
+   "close_ts": 1797287582.3090389,
+   "close_price": 0.07769,
+   "close_reason": "take-profit",
+   "close_mult": 1.0023222809960004,
+   "exit_reasoning": "FEE-DRAG VETO: expected remaining move ~+0.9% (recent +0.2%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +0.2% vs target +8.0%",
+   "exit_decision": {
+    "ts": 1797287582.3090389,
+    "action": "take-profit",
+    "target_pct": 0.080033,
+    "gain": 0.002322,
+    "score": 0.0002,
+    "signals": {
+     "momentum": 0.0464,
+     "pressure": -0.0556,
+     "dist_from_peak": 0.0,
+     "volume_trend": 0.0,
+     "age": -0.0314
+    },
+    "components": {
+     "ror": 0.002322280996000403,
+     "atr": null,
+     "pressure_ratio": 0.9444444444444444,
+     "vol_trend": null,
+     "dist_from_peak": 0.0,
+     "age_min": 3.7649288813273114,
+     "peak": 0.07769,
+     "round_trip_cost": 1.0,
+     "expected_remaining": 0.009289123984001613,
+     "fee_hurdle": 0.06,
+     "remaining_to_target": 0.0777107190039996
+    },
+    "reasoning": "FEE-DRAG VETO: expected remaining move ~+0.9% (recent +0.2%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +0.2% vs target +8.0%"
+   },
+   "cost_model": {
+    "round_trip": {
+     "stake": 25.0,
+     "fee_per_leg": 0.075,
+     "slippage_per_leg": 0.125,
+     "tip_per_leg": 0.3,
+     "legs": 2,
+     "fee_pct_total": 0.006,
+     "slippage_pct_total": 0.01,
+     "pct_cost_total": 0.4,
+     "tip_total": 0.6,
+     "round_trip_total": 1.0,
+     "round_trip_pct_of_stake": 0.04
+    },
+    "entry_paid": 1.0,
+    "exit_paid": 0.700929,
+    "total_paid": 1.700929
+   },
+   "plan_result": {
+    "realised": 0.0,
+    "gross_value": 25.058057,
+    "cost": 25.0,
+    "fees_paid": 1.700929,
+    "pnl": -1.642872,
+    "multiple": 1.002322,
+    "win": false
+   },
+   "hold_result": {
+    "hold_value": 25.058057,
+    "cost": 25.0,
+    "fees_paid": 1.0,
+    "pnl": -0.941943,
+    "multiple": 1.002322,
+    "win": false
+   }
+  },
+  {
+   "id": "ethereum:0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+   "entry_ts": 1797287582.3090389,
+   "entry_price": 0.07769,
+   "chainId": "ethereum",
+   "tokenAddress": "0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+   "pairAddress": "0x5becf0dbfde730443998018d82d45595b6fc77e881d18a0d37871934fce579e0",
+   "symbol": "wQBT",
+   "tokenName": "Wrapped QBT",
+   "dexId": "uniswap",
+   "url": "https://dexscreener.com/ethereum/0x5becf0dbfde730443998018d82d45595b6fc77e881d18a0d37871934fce579e0",
+   "mode": "scalp",
+   "stake": 25.0,
+   "stake_net": 26.0,
+   "stake_remaining": 26.0,
+   "realised": 0.0,
+   "units": 1.0,
+   "peak_price": 0.07811,
+   "trail_armed": false,
+   "series": {
+    "price": [
+     0.07769,
+     0.07811
+    ],
+    "vol": [
+     22959.59
+    ],
+    "buys": [
+     29
+    ],
+    "sells": [
+     38
+    ],
+    "ts": [
+     1797287582.3090389,
+     1797287882.6068313
+    ]
+   },
+   "entry_cost_model": {
+    "stake": 25.0,
+    "fee_per_leg": 0.075,
+    "slippage_per_leg": 0.125,
+    "tip_per_leg": 0.3,
+    "legs": 2,
+    "fee_pct_total": 0.006,
+    "slippage_pct_total": 0.01,
+    "pct_cost_total": 0.4,
+    "tip_total": 0.6,
+    "round_trip_total": 1.0,
+    "round_trip_pct_of_stake": 0.04
+   },
+   "cost_paid": 1.0,
+   "events": [
+    {
+     "ts": 1797287582.3090389,
+     "type": "entry",
+     "detail": {
+      "source": "auto",
+      "reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 940/622', 'liq>=100k', 'vol>=250k', 'fresh 4.1h', 'fdv<=10M'] liq=$193584 vol24=$707524 buys/sells=940/622",
+      "entry_price": 0.07769,
+      "stake": 25.0,
+      "cost_model": {
+       "stake": 25.0,
+       "fee_per_leg": 0.075,
+       "slippage_per_leg": 0.125,
+       "tip_per_leg": 0.3,
+       "legs": 2,
+       "fee_pct_total": 0.006,
+       "slippage_pct_total": 0.01,
+       "pct_cost_total": 0.4,
+       "tip_total": 0.6,
+       "round_trip_total": 1.0,
+       "round_trip_pct_of_stake": 0.04
+      }
+     }
+    },
+    {
+     "ts": 1797287882.6068313,
+     "type": "eval",
+     "action": "take-profit",
+     "price": 0.07811,
+     "reasoning": "FEE-DRAG VETO: expected remaining move ~+2.2% (recent +0.5%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +0.5% vs target +7.7%"
+    },
+    {
+     "ts": 1797287882.6068313,
+     "type": "close",
+     "reason": "take-profit",
+     "price": 0.07811,
+     "reasoning": "FEE-DRAG VETO: expected remaining move ~+2.2% (recent +0.5%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +0.5% vs target +7.7%",
+     "decision": {
+      "ts": 1797287882.6068313,
+      "action": "take-profit",
+      "target_pct": 0.076517,
+      "gain": 0.005406,
+      "score": -0.0158,
+      "signals": {
+       "momentum": 0.1081,
+       "pressure": -0.2368,
+       "dist_from_peak": 0.0,
+       "volume_trend": 0.0,
+       "age": -0.0417
+      },
+      "components": {
+       "ror": 0.005406101171322009,
+       "atr": null,
+       "pressure_ratio": 0.7631578947368421,
+       "vol_trend": null,
+       "dist_from_peak": 0.0,
+       "age_min": 5.004963207244873,
+       "peak": 0.07811,
+       "round_trip_cost": 1.0,
+       "expected_remaining": 0.021624404685288034,
+       "fee_hurdle": 0.06,
+       "remaining_to_target": 0.071111023828678
+      },
+      "reasoning": "FEE-DRAG VETO: expected remaining move ~+2.2% (recent +0.5%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +0.5% vs target +7.7%"
+     }
+    }
+   ],
+   "entry_snapshot": {
+    "priceUsd": 0.07769,
+    "liquidity_usd": 193584.47,
+    "fdv": 163171.0,
+    "volume_h24": 707523.83,
+    "txns_h24_buys": 940,
+    "txns_h24_sells": 622,
+    "pairCreatedAt": 1797272663.0
+   },
+   "lp_baseline": 193584.47,
+   "liq_entry": 193584.47,
+   "top10_entry": null,
+   "dev_baseline": null,
+   "dev_source": "unknown",
+   "lamps": {
+    "1-dev": {
+     "status": "grey",
+     "mode": "GREY",
+     "value": null,
+     "dev_source": "unknown"
+    },
+    "2-lp": {
+     "status": "green",
+     "mode": "LIVE",
+     "value": 193584.47,
+     "prev": null
+    },
+    "3-holders": {
+     "status": "green",
+     "mode": "APPROX",
+     "value": null,
+     "entry_value": null
+    }
+   },
+   "source": "auto",
+   "source_reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 940/622', 'liq>=100k', 'vol>=250k', 'fresh 4.1h', 'fdv<=10M'] liq=$193584 vol24=$707524 buys/sells=940/622",
+   "close_ts": 1797287882.6068313,
+   "close_price": 0.07811,
+   "close_reason": "take-profit",
+   "close_mult": 1.005406101171322,
+   "exit_reasoning": "FEE-DRAG VETO: expected remaining move ~+2.2% (recent +0.5%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +0.5% vs target +7.7%",
+   "exit_decision": {
+    "ts": 1797287882.6068313,
+    "action": "take-profit",
+    "target_pct": 0.076517,
+    "gain": 0.005406,
+    "score": -0.0158,
+    "signals": {
+     "momentum": 0.1081,
+     "pressure": -0.2368,
+     "dist_from_peak": 0.0,
+     "volume_trend": 0.0,
+     "age": -0.0417
+    },
+    "components": {
+     "ror": 0.005406101171322009,
+     "atr": null,
+     "pressure_ratio": 0.7631578947368421,
+     "vol_trend": null,
+     "dist_from_peak": 0.0,
+     "age_min": 5.004963207244873,
+     "peak": 0.07811,
+     "round_trip_cost": 1.0,
+     "expected_remaining": 0.021624404685288034,
+     "fee_hurdle": 0.06,
+     "remaining_to_target": 0.071111023828678
+    },
+    "reasoning": "FEE-DRAG VETO: expected remaining move ~+2.2% (recent +0.5%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +0.5% vs target +7.7%"
+   },
+   "cost_model": {
+    "round_trip": {
+     "stake": 25.0,
+     "fee_per_leg": 0.075,
+     "slippage_per_leg": 0.125,
+     "tip_per_leg": 0.3,
+     "legs": 2,
+     "fee_pct_total": 0.006,
+     "slippage_pct_total": 0.01,
+     "pct_cost_total": 0.4,
+     "tip_total": 0.6,
+     "round_trip_total": 1.0,
+     "round_trip_pct_of_stake": 0.04
+    },
+    "entry_paid": 1.0,
+    "exit_paid": 0.702162,
+    "total_paid": 1.702162
+   },
+   "plan_result": {
+    "realised": 0.0,
+    "gross_value": 25.135153,
+    "cost": 25.0,
+    "fees_paid": 1.702162,
+    "pnl": -1.56701,
+    "multiple": 1.005406,
+    "win": false
+   },
+   "hold_result": {
+    "hold_value": 25.135153,
+    "cost": 25.0,
+    "fees_paid": 1.0,
+    "pnl": -0.864847,
+    "multiple": 1.005406,
+    "win": false
+   }
+  },
+  {
+   "id": "ethereum:0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+   "entry_ts": 1797287882.6068313,
+   "entry_price": 0.07811,
+   "chainId": "ethereum",
+   "tokenAddress": "0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+   "pairAddress": "0x5becf0dbfde730443998018d82d45595b6fc77e881d18a0d37871934fce579e0",
+   "symbol": "wQBT",
+   "tokenName": "Wrapped QBT",
+   "dexId": "uniswap",
+   "url": "https://dexscreener.com/ethereum/0x5becf0dbfde730443998018d82d45595b6fc77e881d18a0d37871934fce579e0",
+   "mode": "scalp",
+   "stake": 25.0,
+   "stake_net": 26.0,
+   "stake_remaining": 26.0,
+   "realised": 0.0,
+   "units": 1.0,
+   "peak_price": 0.07868,
+   "trail_armed": false,
+   "series": {
+    "price": [
+     0.07811,
+     0.07868
+    ],
+    "vol": [
+     19751.68
+    ],
+    "buys": [
+     27
+    ],
+    "sells": [
+     36
+    ],
+    "ts": [
+     1797287882.6068313,
+     1797288182.5481994
+    ]
+   },
+   "entry_cost_model": {
+    "stake": 25.0,
+    "fee_per_leg": 0.075,
+    "slippage_per_leg": 0.125,
+    "tip_per_leg": 0.3,
+    "legs": 2,
+    "fee_pct_total": 0.006,
+    "slippage_pct_total": 0.01,
+    "pct_cost_total": 0.4,
+    "tip_total": 0.6,
+    "round_trip_total": 1.0,
+    "round_trip_pct_of_stake": 0.04
+   },
+   "cost_paid": 1.0,
+   "events": [
+    {
+     "ts": 1797287882.6068313,
+     "type": "entry",
+     "detail": {
+      "source": "auto",
+      "reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 942/628', 'liq>=100k', 'vol>=250k', 'fresh 4.2h', 'fdv<=10M'] liq=$194109 vol24=$708988 buys/sells=942/628",
+      "entry_price": 0.07811,
+      "stake": 25.0,
+      "cost_model": {
+       "stake": 25.0,
+       "fee_per_leg": 0.075,
+       "slippage_per_leg": 0.125,
+       "tip_per_leg": 0.3,
+       "legs": 2,
+       "fee_pct_total": 0.006,
+       "slippage_pct_total": 0.01,
+       "pct_cost_total": 0.4,
+       "tip_total": 0.6,
+       "round_trip_total": 1.0,
+       "round_trip_pct_of_stake": 0.04
+      }
+     }
+    },
+    {
+     "ts": 1797288182.5481994,
+     "type": "eval",
+     "action": "take-profit",
+     "price": 0.07868,
+     "reasoning": "FEE-DRAG VETO: expected remaining move ~+2.9% (recent +0.7%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +0.7% vs target +7.9%"
+    },
+    {
+     "ts": 1797288182.5481994,
+     "type": "close",
+     "reason": "take-profit",
+     "price": 0.07868,
+     "reasoning": "FEE-DRAG VETO: expected remaining move ~+2.9% (recent +0.7%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +0.7% vs target +7.9%",
+     "decision": {
+      "ts": 1797288182.5481994,
+      "action": "take-profit",
+      "target_pct": 0.078571,
+      "gain": 0.007297,
+      "score": -0.0065,
+      "signals": {
+       "momentum": 0.1459,
+       "pressure": -0.25,
+       "dist_from_peak": 0.0,
+       "volume_trend": 0.0,
+       "age": -0.0417
+      },
+      "components": {
+       "ror": 0.007297401101011403,
+       "atr": null,
+       "pressure_ratio": 0.75,
+       "vol_trend": null,
+       "dist_from_peak": 0.0,
+       "age_min": 4.999022801717122,
+       "peak": 0.07868,
+       "round_trip_cost": 1.0,
+       "expected_remaining": 0.02918960440404561,
+       "fee_hurdle": 0.06,
+       "remaining_to_target": 0.0712739738989886
+      },
+      "reasoning": "FEE-DRAG VETO: expected remaining move ~+2.9% (recent +0.7%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +0.7% vs target +7.9%"
+     }
+    }
+   ],
+   "entry_snapshot": {
+    "priceUsd": 0.07811,
+    "liquidity_usd": 194108.6,
+    "fdv": 164056.0,
+    "volume_h24": 708987.88,
+    "txns_h24_buys": 942,
+    "txns_h24_sells": 628,
+    "pairCreatedAt": 1797272663.0
+   },
+   "lp_baseline": 194108.6,
+   "liq_entry": 194108.6,
+   "top10_entry": null,
+   "dev_baseline": null,
+   "dev_source": "unknown",
+   "lamps": {
+    "1-dev": {
+     "status": "grey",
+     "mode": "GREY",
+     "value": null,
+     "dev_source": "unknown"
+    },
+    "2-lp": {
+     "status": "green",
+     "mode": "LIVE",
+     "value": 194108.6,
+     "prev": null
+    },
+    "3-holders": {
+     "status": "green",
+     "mode": "APPROX",
+     "value": null,
+     "entry_value": null
+    }
+   },
+   "source": "auto",
+   "source_reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 942/628', 'liq>=100k', 'vol>=250k', 'fresh 4.2h', 'fdv<=10M'] liq=$194109 vol24=$708988 buys/sells=942/628",
+   "close_ts": 1797288182.5481994,
+   "close_price": 0.07868,
+   "close_reason": "take-profit",
+   "close_mult": 1.0072974011010114,
+   "exit_reasoning": "FEE-DRAG VETO: expected remaining move ~+2.9% (recent +0.7%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +0.7% vs target +7.9%",
+   "exit_decision": {
+    "ts": 1797288182.5481994,
+    "action": "take-profit",
+    "target_pct": 0.078571,
+    "gain": 0.007297,
+    "score": -0.0065,
+    "signals": {
+     "momentum": 0.1459,
+     "pressure": -0.25,
+     "dist_from_peak": 0.0,
+     "volume_trend": 0.0,
+     "age": -0.0417
+    },
+    "components": {
+     "ror": 0.007297401101011403,
+     "atr": null,
+     "pressure_ratio": 0.75,
+     "vol_trend": null,
+     "dist_from_peak": 0.0,
+     "age_min": 4.999022801717122,
+     "peak": 0.07868,
+     "round_trip_cost": 1.0,
+     "expected_remaining": 0.02918960440404561,
+     "fee_hurdle": 0.06,
+     "remaining_to_target": 0.0712739738989886
+    },
+    "reasoning": "FEE-DRAG VETO: expected remaining move ~+2.9% (recent +0.7%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +0.7% vs target +7.9%"
+   },
+   "cost_model": {
+    "round_trip": {
+     "stake": 25.0,
+     "fee_per_leg": 0.075,
+     "slippage_per_leg": 0.125,
+     "tip_per_leg": 0.3,
+     "legs": 2,
+     "fee_pct_total": 0.006,
+     "slippage_pct_total": 0.01,
+     "pct_cost_total": 0.4,
+     "tip_total": 0.6,
+     "round_trip_total": 1.0,
+     "round_trip_pct_of_stake": 0.04
+    },
+    "entry_paid": 1.0,
+    "exit_paid": 0.702919,
+    "total_paid": 1.702919
+   },
+   "plan_result": {
+    "realised": 0.0,
+    "gross_value": 25.182435,
+    "cost": 25.0,
+    "fees_paid": 1.702919,
+    "pnl": -1.520484,
+    "multiple": 1.007297,
+    "win": false
+   },
+   "hold_result": {
+    "hold_value": 25.182435,
+    "cost": 25.0,
+    "fees_paid": 1.0,
+    "pnl": -0.817565,
+    "multiple": 1.007297,
+    "win": false
+   }
+  },
+  {
+   "id": "ethereum:0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+   "entry_ts": 1797288182.5481994,
+   "entry_price": 0.07868,
+   "chainId": "ethereum",
+   "tokenAddress": "0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+   "pairAddress": "0x5becf0dbfde730443998018d82d45595b6fc77e881d18a0d37871934fce579e0",
+   "symbol": "wQBT",
+   "tokenName": "Wrapped QBT",
+   "dexId": "uniswap",
+   "url": "https://dexscreener.com/ethereum/0x5becf0dbfde730443998018d82d45595b6fc77e881d18a0d37871934fce579e0",
+   "mode": "scalp",
+   "stake": 25.0,
+   "stake_net": 26.0,
+   "stake_remaining": 26.0,
+   "realised": 0.0,
+   "units": 1.0,
+   "peak_price": 0.07951,
+   "trail_armed": false,
+   "series": {
+    "price": [
+     0.07868,
+     0.07951
+    ],
+    "vol": [
+     18623.48
+    ],
+    "buys": [
+     21
+    ],
+    "sells": [
+     33
+    ],
+    "ts": [
+     1797288182.5481994,
+     1797288482.9273143
+    ]
+   },
+   "entry_cost_model": {
+    "stake": 25.0,
+    "fee_per_leg": 0.075,
+    "slippage_per_leg": 0.125,
+    "tip_per_leg": 0.3,
+    "legs": 2,
+    "fee_pct_total": 0.006,
+    "slippage_pct_total": 0.01,
+    "pct_cost_total": 0.4,
+    "tip_total": 0.6,
+    "round_trip_total": 1.0,
+    "round_trip_pct_of_stake": 0.04
+   },
+   "cost_paid": 1.0,
+   "events": [
+    {
+     "ts": 1797288182.5481994,
+     "type": "entry",
+     "detail": {
+      "source": "auto",
+      "reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 943/628', 'liq>=100k', 'vol>=250k', 'fresh 4.3h', 'fdv<=10M'] liq=$194810 vol24=$709340 buys/sells=943/628",
+      "entry_price": 0.07868,
+      "stake": 25.0,
+      "cost_model": {
+       "stake": 25.0,
+       "fee_per_leg": 0.075,
+       "slippage_per_leg": 0.125,
+       "tip_per_leg": 0.3,
+       "legs": 2,
+       "fee_pct_total": 0.006,
+       "slippage_pct_total": 0.01,
+       "pct_cost_total": 0.4,
+       "tip_total": 0.6,
+       "round_trip_total": 1.0,
+       "round_trip_pct_of_stake": 0.04
+      }
+     }
+    },
+    {
+     "ts": 1797288482.9273143,
+     "type": "eval",
+     "action": "take-profit",
+     "price": 0.07951,
+     "reasoning": "FEE-DRAG VETO: expected remaining move ~+4.2% (recent +1.1%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +1.1% vs target +7.8%"
+    },
+    {
+     "ts": 1797288482.9273143,
+     "type": "close",
+     "reason": "take-profit",
+     "price": 0.07951,
+     "reasoning": "FEE-DRAG VETO: expected remaining move ~+4.2% (recent +1.1%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +1.1% vs target +7.8%",
+     "decision": {
+      "ts": 1797288482.9273143,
+      "action": "take-profit",
+      "target_pct": 0.078361,
+      "gain": 0.010549,
+      "score": -0.0075,
+      "signals": {
+       "momentum": 0.211,
+       "pressure": -0.3636,
+       "dist_from_peak": 0.0,
+       "volume_trend": 0.0,
+       "age": -0.0417
+      },
+      "components": {
+       "ror": 0.01054905948144369,
+       "atr": null,
+       "pressure_ratio": 0.6363636363636364,
+       "vol_trend": null,
+       "dist_from_peak": 0.0,
+       "age_min": 5.006318581104279,
+       "peak": 0.07951,
+       "round_trip_cost": 1.0,
+       "expected_remaining": 0.04219623792577476,
+       "fee_hurdle": 0.06,
+       "remaining_to_target": 0.06781194051855631
+      },
+      "reasoning": "FEE-DRAG VETO: expected remaining move ~+4.2% (recent +1.1%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +1.1% vs target +7.8%"
+     }
+    }
+   ],
+   "entry_snapshot": {
+    "priceUsd": 0.07868,
+    "liquidity_usd": 194809.76,
+    "fdv": 165243.0,
+    "volume_h24": 709339.69,
+    "txns_h24_buys": 943,
+    "txns_h24_sells": 628,
+    "pairCreatedAt": 1797272663.0
+   },
+   "lp_baseline": 194809.76,
+   "liq_entry": 194809.76,
+   "top10_entry": null,
+   "dev_baseline": null,
+   "dev_source": "unknown",
+   "lamps": {
+    "1-dev": {
+     "status": "grey",
+     "mode": "GREY",
+     "value": null,
+     "dev_source": "unknown"
+    },
+    "2-lp": {
+     "status": "green",
+     "mode": "LIVE",
+     "value": 194809.76,
+     "prev": null
+    },
+    "3-holders": {
+     "status": "green",
+     "mode": "APPROX",
+     "value": null,
+     "entry_value": null
+    }
+   },
+   "source": "auto",
+   "source_reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 943/628', 'liq>=100k', 'vol>=250k', 'fresh 4.3h', 'fdv<=10M'] liq=$194810 vol24=$709340 buys/sells=943/628",
+   "close_ts": 1797288482.9273143,
+   "close_price": 0.07951,
+   "close_reason": "take-profit",
+   "close_mult": 1.0105490594814437,
+   "exit_reasoning": "FEE-DRAG VETO: expected remaining move ~+4.2% (recent +1.1%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +1.1% vs target +7.8%",
+   "exit_decision": {
+    "ts": 1797288482.9273143,
+    "action": "take-profit",
+    "target_pct": 0.078361,
+    "gain": 0.010549,
+    "score": -0.0075,
+    "signals": {
+     "momentum": 0.211,
+     "pressure": -0.3636,
+     "dist_from_peak": 0.0,
+     "volume_trend": 0.0,
+     "age": -0.0417
+    },
+    "components": {
+     "ror": 0.01054905948144369,
+     "atr": null,
+     "pressure_ratio": 0.6363636363636364,
+     "vol_trend": null,
+     "dist_from_peak": 0.0,
+     "age_min": 5.006318581104279,
+     "peak": 0.07951,
+     "round_trip_cost": 1.0,
+     "expected_remaining": 0.04219623792577476,
+     "fee_hurdle": 0.06,
+     "remaining_to_target": 0.06781194051855631
+    },
+    "reasoning": "FEE-DRAG VETO: expected remaining move ~+4.2% (recent +1.1%/2 evals \u00d7 horizon 4) < round-trip toll 6.0% (cost 1.00 on \u00a325 +50% margin) \u2014 remaining upside doesn't pay the toll, take +1.1% vs target +7.8%"
+   },
+   "cost_model": {
+    "round_trip": {
+     "stake": 25.0,
+     "fee_per_leg": 0.075,
+     "slippage_per_leg": 0.125,
+     "tip_per_leg": 0.3,
+     "legs": 2,
+     "fee_pct_total": 0.006,
+     "slippage_pct_total": 0.01,
+     "pct_cost_total": 0.4,
+     "tip_total": 0.6,
+     "round_trip_total": 1.0,
+     "round_trip_pct_of_stake": 0.04
+    },
+    "entry_paid": 1.0,
+    "exit_paid": 0.70422,
+    "total_paid": 1.70422
+   },
+   "plan_result": {
+    "realised": 0.0,
+    "gross_value": 25.263726,
+    "cost": 25.0,
+    "fees_paid": 1.70422,
+    "pnl": -1.440493,
+    "multiple": 1.010549,
+    "win": false
+   },
+   "hold_result": {
+    "hold_value": 25.263726,
+    "cost": 25.0,
+    "fees_paid": 1.0,
+    "pnl": -0.736274,
+    "multiple": 1.010549,
+    "win": false
+   }
   }
  ]
 }

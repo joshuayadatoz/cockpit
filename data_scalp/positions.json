@@ -3,8 +3,8 @@
  "positions": [
   {
    "id": "ethereum:0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
-   "entry_ts": 1797287142.0627475,
-   "entry_price": 0.07976,
+   "entry_ts": 1797288482.9273143,
+   "entry_price": 0.07951,
    "chainId": "ethereum",
    "tokenAddress": "0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
    "pairAddress": "0x5becf0dbfde730443998018d82d45595b6fc77e881d18a0d37871934fce579e0",
@@ -18,17 +18,30 @@
    "stake_remaining": 26.0,
    "realised": 0.0,
    "units": 1.0,
-   "peak_price": 0.07976,
+   "peak_price": 0.08542,
    "trail_armed": false,
    "series": {
     "price": [
-     0.07976
+     0.07951,
+     0.08253,
+     0.08542
     ],
-    "vol": [],
-    "buys": [],
-    "sells": [],
+    "vol": [
+     19529.47,
+     19381.98
+    ],
+    "buys": [
+     22,
+     26
+    ],
+    "sells": [
+     31,
+     23
+    ],
     "ts": [
-     1797287142.0627475
+     1797288482.9273143,
+     1797288782.473062,
+     1797289028.8166096
     ]
    },
    "entry_cost_model": {
@@ -46,20 +59,38 @@
    },
    "cost_paid": 1.0,
    "last_decision": {
-    "ts": 1797287142.0627475,
+    "ts": 1797289028.8166096,
     "action": "hold",
-    "gain": 0.0,
-    "reasoning": "entered; exit engine warms up",
-    "signals": {}
+    "target_pct": 0.142083,
+    "gain": 0.07433,
+    "score": 0.2822,
+    "signals": {
+     "momentum": 1.0,
+     "pressure": -0.1111,
+     "dist_from_peak": 0.0,
+     "volume_trend": 0.0,
+     "age": -0.0758
+    },
+    "components": {
+     "ror": 0.07433027292164507,
+     "atr": 0.03650010653066582,
+     "pressure_ratio": 0.8888888888888888,
+     "vol_trend": null,
+     "dist_from_peak": 0.0,
+     "age_min": 9.098154922326406,
+     "peak": 0.08542,
+     "round_trip_cost": 1.0
+    },
+    "reasoning": "HOLD: +7.4% vs dynamic target +14.2% (score +0.28; rate-of-rise +7.4%) \u2014 momentum intact, cost 1.00/rotation"
    },
    "events": [
     {
-     "ts": 1797287142.0627475,
+     "ts": 1797288482.9273143,
      "type": "entry",
      "detail": {
       "source": "auto",
-      "reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 937/620', 'liq>=100k', 'vol>=250k', 'fresh 4.0h', 'fdv<=10M'] liq=$196147 vol24=$705925 buys/sells=937/620",
-      "entry_price": 0.07976,
+      "reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 944/628', 'liq>=100k', 'vol>=250k', 'fresh 4.4h', 'fdv<=10M'] liq=$195839 vol24=$709856 buys/sells=944/628",
+      "entry_price": 0.07951,
       "stake": 25.0,
       "cost_model": {
        "stake": 25.0,
@@ -75,19 +106,33 @@
        "round_trip_pct_of_stake": 0.04
       }
      }
+    },
+    {
+     "ts": 1797288782.473062,
+     "type": "eval",
+     "action": "hold",
+     "price": 0.08253,
+     "reasoning": "HOLD: +3.8% vs dynamic target +11.9% (score +0.18; rate-of-rise +3.8%) \u2014 momentum intact, cost 1.00/rotation"
+    },
+    {
+     "ts": 1797289028.8166096,
+     "type": "eval",
+     "action": "hold",
+     "price": 0.08542,
+     "reasoning": "HOLD: +7.4% vs dynamic target +14.2% (score +0.28; rate-of-rise +7.4%) \u2014 momentum intact, cost 1.00/rotation"
     }
    ],
    "entry_snapshot": {
-    "priceUsd": 0.07976,
-    "liquidity_usd": 196146.96,
-    "fdv": 167519.0,
-    "volume_h24": 705925.04,
-    "txns_h24_buys": 937,
-    "txns_h24_sells": 620,
+    "priceUsd": 0.07951,
+    "liquidity_usd": 195839.12,
+    "fdv": 166994.0,
+    "volume_h24": 709856.17,
+    "txns_h24_buys": 944,
+    "txns_h24_sells": 628,
     "pairCreatedAt": 1797272663.0
    },
-   "lp_baseline": 196146.96,
-   "liq_entry": 196146.96,
+   "lp_baseline": 195839.12,
+   "liq_entry": 195839.12,
    "top10_entry": null,
    "dev_baseline": null,
    "dev_source": "unknown",
@@ -101,7 +146,7 @@
     "2-lp": {
      "status": "green",
      "mode": "LIVE",
-     "value": 196146.96,
+     "value": 195839.12,
      "prev": null
     },
     "3-holders": {
@@ -112,7 +157,7 @@
     }
    },
    "source": "auto",
-   "source_reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 937/620', 'liq>=100k', 'vol>=250k', 'fresh 4.0h', 'fdv<=10M'] liq=$196147 vol24=$705925 buys/sells=937/620",
+   "source_reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 944/628', 'liq>=100k', 'vol>=250k', 'fresh 4.4h', 'fdv<=10M'] liq=$195839 vol24=$709856 buys/sells=944/628",
    "cex_exit_checked": false
   }
  ]

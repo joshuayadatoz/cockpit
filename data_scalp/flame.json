@@ -1,6 +1,6 @@
 {
  "version": 1,
- "bankroll": 940.06,
+ "bankroll": 931.5,
  "sparkline": [
   {
    "ts": 1797283593.514332,
@@ -21,32 +21,60 @@
   {
    "ts": 1797287142.0627475,
    "bankroll": 940.06
+  },
+  {
+   "ts": 1797287356.413306,
+   "bankroll": 937.67
+  },
+  {
+   "ts": 1797287582.3090389,
+   "bankroll": 936.02
+  },
+  {
+   "ts": 1797287882.6068313,
+   "bankroll": 934.46
+  },
+  {
+   "ts": 1797288182.5481994,
+   "bankroll": 932.94
+  },
+  {
+   "ts": 1797288482.9273143,
+   "bankroll": 931.5
+  },
+  {
+   "ts": 1797288782.473062,
+   "bankroll": 931.5
+  },
+  {
+   "ts": 1797289028.8166096,
+   "bankroll": 931.5
   }
  ],
  "stats": {
   "positions_open": 1,
-  "positions_closed": 6,
+  "positions_closed": 11,
   "wins": 1,
-  "losses": 5,
-  "win_rate": 0.1667,
-  "rotation_count": 6,
-  "avg_hold_minutes": 18.72,
-  "fee_drag_total": 9.814,
+  "losses": 10,
+  "win_rate": 0.0909,
+  "rotation_count": 11,
+  "avg_hold_minutes": 12.24,
+  "fee_drag_total": 18.3129,
   "fee_drag_open": 1.0,
-  "fee_drag_cumulative": 10.814,
+  "fee_drag_cumulative": 19.3129,
   "avg_multiple_won": 1.3278,
-  "avg_loss_pnl": -8.0609,
+  "avg_loss_pnl": -4.8869,
   "biggest_catch": {
    "symbol": "SI",
    "multiple": 1.3278
   },
   "close_reason_counts": {
-   "take-profit": 4,
+   "take-profit": 9,
    "stop-loss": 2
   },
   "plan_vs_hold": {
-   "plan_total_pnl": -33.9401,
-   "hold_total_pnl": -30.1261
+   "plan_total_pnl": -42.5049,
+   "hold_total_pnl": -35.192
   }
  }
 }

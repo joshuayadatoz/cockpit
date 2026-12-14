@@ -1,13 +1,13 @@
 {
  "version": 1,
  "mode": "scalp",
- "last_cycle_ts": 1797287142.0627475,
+ "last_cycle_ts": 1797289028.8166096,
  "cycle_count": 1,
  "feed_health": {
   "ds": {
-   "calls": 9,
+   "calls": 8,
    "errors": 0,
-   "last_ok_ts": 1797287151,
+   "last_ok_ts": 1797289036,
    "last_error": null
   },
   "gt_pro": {
@@ -126,148 +126,40 @@
    }
   }
  },
- "bankroll": 940.06,
+ "bankroll": 931.5,
  "auto_entry_ts": [
-  1797283593.514332,
-  1797283642.258785,
-  1797283953.0921304,
-  1797283953.0921304,
-  1797284263.855004,
-  1797284263.855004,
-  1797287142.0627475
+  1797287142.0627475,
+  1797287356.413306,
+  1797287582.3090389,
+  1797287882.6068313,
+  1797288182.5481994,
+  1797288482.9273143
  ],
  "log_entry": {
-  "ts": 1797287142.0627475,
-  "iso": "2026-12-14T22:25:42Z",
+  "ts": 1797289028.8166096,
+  "iso": "2026-12-14T22:57:08Z",
   "cycle": 1,
   "mode": "scalp",
   "positions": [
    {
     "id": "ethereum:0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
     "symbol": "wQBT",
-    "price": 0.07976,
-    "mult": 0.8223,
-    "peak": 0.097,
-    "age_min": 48.0,
+    "price": 0.08542,
+    "mult": 1.0743,
+    "peak": 0.08542,
+    "age_min": 9.1,
     "trail_armed": false,
-    "evals": 2,
+    "evals": 3,
     "actions": [
-     "STOP-LOSS: -17.8% vs entry \u2264 \u221215% (peak 0.097, age 48min) \u2014 cut and rotate"
+     "HOLD: +7.4% vs dynamic target +14.2% (score +0.28; rate-of-rise +7.4%) \u2014 momentum intact, cost 1.00/rotation"
     ],
-    "target_pct": 0.15,
-    "score": -0.5181
-   },
-   {
-    "id": "solana:2Ts79qFEV7drBzp4Ya7qs8EKkr7fkTgNXiVdFEaNpump",
-    "symbol": "SI",
-    "price": 1.507e-06,
-    "mult": 0.0053,
-    "peak": 0.0002845,
-    "age_min": 48.0,
-    "trail_armed": false,
-    "evals": 2,
-    "actions": [
-     "STOP-LOSS: -99.5% vs entry \u2264 \u221215% (peak 0.0002845, age 48min) \u2014 cut and rotate"
-    ],
-    "target_pct": 0.15,
-    "score": -0.4446
+    "target_pct": 0.142083,
+    "score": 0.2822
    }
   ],
-  "entries": [
-   {
-    "id": "ethereum:0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
-    "symbol": "wQBT",
-    "source": "auto",
-    "reason": "scalp feed=profiles score=4.0 reasons=['buy-skew 937/620', 'liq>=100k', 'vol>=250k', 'fresh 4.0h', 'fdv<=10M'] liq=$196147 vol24=$705925 buys/sells=937/620",
-    "entry_price": 0.07976,
-    "cost_model": {
-     "stake": 25.0,
-     "fee_per_leg": 0.075,
-     "slippage_per_leg": 0.125,
-     "tip_per_leg": 0.3,
-     "legs": 2,
-     "fee_pct_total": 0.006,
-     "slippage_pct_total": 0.01,
-     "pct_cost_total": 0.4,
-     "tip_total": 0.6,
-     "round_trip_total": 1.0,
-     "round_trip_pct_of_stake": 0.04
-    }
-   }
-  ],
-  "closes": [
-   {
-    "id": "ethereum:0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
-    "symbol": "wQBT",
-    "reason": "stop-loss",
-    "close_price": 0.07976,
-    "gain": -0.1777,
-    "hold_min": 48.0,
-    "reasoning": "STOP-LOSS: -17.8% vs entry \u2264 \u221215% (peak 0.097, age 48min) \u2014 cut and rotate",
-    "pnl": -6.072206,
-    "fees_paid": 1.628907,
-    "cost_model": {
-     "round_trip": {
-      "stake": 25.0,
-      "fee_per_leg": 0.075,
-      "slippage_per_leg": 0.125,
-      "tip_per_leg": 0.3,
-      "legs": 2,
-      "fee_pct_total": 0.006,
-      "slippage_pct_total": 0.01,
-      "pct_cost_total": 0.4,
-      "tip_total": 0.6,
-      "round_trip_total": 1.0,
-      "round_trip_pct_of_stake": 0.04
-     },
-     "entry_paid": 1.0,
-     "exit_paid": 0.628907,
-     "total_paid": 1.628907
-    }
-   },
-   {
-    "id": "solana:2Ts79qFEV7drBzp4Ya7qs8EKkr7fkTgNXiVdFEaNpump",
-    "symbol": "SI",
-    "reason": "stop-loss",
-    "close_price": 1.507e-06,
-    "gain": -0.9947,
-    "hold_min": 48.0,
-    "reasoning": "STOP-LOSS: -99.5% vs entry \u2264 \u221215% (peak 0.0002845, age 48min) \u2014 cut and rotate",
-    "pnl": -26.169693,
-    "fees_paid": 1.302119,
-    "cost_model": {
-     "round_trip": {
-      "stake": 25.0,
-      "fee_per_leg": 0.075,
-      "slippage_per_leg": 0.125,
-      "tip_per_leg": 0.3,
-      "legs": 2,
-      "fee_pct_total": 0.006,
-      "slippage_pct_total": 0.01,
-      "pct_cost_total": 0.4,
-      "tip_total": 0.6,
-      "round_trip_total": 1.0,
-      "round_trip_pct_of_stake": 0.04
-     },
-     "entry_paid": 1.0,
-     "exit_paid": 0.302119,
-     "total_paid": 1.302119
-    }
-   }
-  ],
+  "entries": [],
+  "closes": [],
   "auto_select": [
-   {
-    "id": "ethereum:0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
-    "symbol": "wQBT",
-    "entered": true,
-    "why": [
-     "buy-skew 937/620",
-     "liq>=100k",
-     "vol>=250k",
-     "fresh 4.0h",
-     "fdv<=10M"
-    ]
-   },
    {
     "id": "solana:28rgHHYdJznK3w8dRRBBqPgsgRWfPuvf2LDw6B2ipump",
     "symbol": "FREN",
@@ -281,7 +173,16 @@
     "symbol": "SI",
     "entered": false,
     "why": [
-     "liq 1739 < floor 30000"
+     "liq 1592 < floor 30000"
+    ]
+   },
+   {
+    "id": "bsc:0xC35e3869639E94F78Df7B0f364F699CA4FDf7777",
+    "symbol": "bInscription",
+    "entered": false,
+    "why": [
+     "liq 10308 < floor 30000",
+     "vol24 8307 < 50000"
     ]
    },
    {
@@ -298,8 +199,7 @@
     "symbol": "PQC",
     "entered": false,
     "why": [
-     "liq 5644 < floor 30000",
-     "age 1.0h outside 1-24h"
+     "liq 5369 < floor 30000"
     ]
    },
    {
@@ -316,7 +216,7 @@
     "symbol": "DRKT",
     "entered": false,
     "why": [
-     "liq 10194 < floor 30000"
+     "liq 9970 < floor 30000"
     ]
    },
    {
@@ -324,16 +224,7 @@
     "symbol": "HAMX",
     "entered": false,
     "why": [
-     "age 0.4h outside 1-24h"
-    ]
-   },
-   {
-    "id": "ethereum:0xc4F84C12599817e39b0D30454266c40aA0760e38",
-    "symbol": "KOOKA",
-    "entered": false,
-    "why": [
-     "liq 0 < floor 30000",
-     "vol24 18397 < 50000"
+     "age 0.9h outside 1-24h"
     ]
    },
    {
@@ -341,9 +232,9 @@
     "symbol": "BOGLINS",
     "entered": false,
     "why": [
-     "liq 7080 < floor 30000",
-     "age 55.2h outside 1-24h",
-     "vol24 2482 < 50000"
+     "liq 7218 < floor 30000",
+     "age 55.7h outside 1-24h",
+     "vol24 2647 < 50000"
     ]
    },
    {
@@ -352,16 +243,8 @@
     "entered": false,
     "why": [
      "liq 0 < floor 30000",
-     "age 145.8h outside 1-24h",
-     "vol24 6478 < 50000"
-    ]
-   },
-   {
-    "id": "bsc:0xC35e3869639E94F78Df7B0f364F699CA4FDf7777",
-    "symbol": "bInscription",
-    "entered": false,
-    "why": [
-     "liq 12837 < floor 30000"
+     "age 146.4h outside 1-24h",
+     "vol24 6525 < 50000"
     ]
    },
    {
@@ -369,8 +252,8 @@
     "symbol": "RUNETH",
     "entered": false,
     "why": [
-     "liq 3971 < floor 30000",
-     "vol24 22236 < 50000"
+     "liq 3729 < floor 30000",
+     "vol24 22289 < 50000"
     ]
    },
    {
@@ -378,9 +261,8 @@
     "symbol": "Rise",
     "entered": false,
     "why": [
-     "liq 2264 < floor 30000",
-     "age 0.5h outside 1-24h",
-     "buy/sell 1.03 < 1.1"
+     "liq 1647 < floor 30000",
+     "buy/sell 0.99 < 1.1"
     ]
    },
    {
@@ -389,8 +271,8 @@
     "entered": false,
     "why": [
      "liq 0 < floor 30000",
-     "age 0.5h outside 1-24h",
-     "vol24 10015 < 50000",
+     "age 1.0h outside 1-24h",
+     "vol24 10032 < 50000",
      "buy/sell 0.64 < 1.1"
     ]
    },
@@ -399,7 +281,7 @@
     "symbol": "LAST",
     "entered": false,
     "why": [
-     "liq 13153 < floor 30000"
+     "liq 13177 < floor 30000"
     ]
    },
    {
@@ -407,7 +289,7 @@
     "symbol": "Dax",
     "entered": false,
     "why": [
-     "liq 2957 < floor 30000"
+     "liq 2629 < floor 30000"
     ]
    },
    {
@@ -415,7 +297,8 @@
     "symbol": "entropy",
     "entered": false,
     "why": [
-     "liq 2234 < floor 30000"
+     "liq 2174 < floor 30000",
+     "buy/sell 1.10 < 1.1"
     ]
    },
    {
@@ -424,7 +307,7 @@
     "entered": false,
     "why": [
      "liq 0 < floor 30000",
-     "vol24 2144 < 50000"
+     "vol24 2475 < 50000"
     ]
    },
    {
@@ -433,8 +316,7 @@
     "entered": false,
     "why": [
      "liq 0 < floor 30000",
-     "age 1.0h outside 1-24h",
-     "vol24 37258 < 50000"
+     "vol24 37302 < 50000"
     ]
    },
    {
@@ -443,7 +325,7 @@
     "entered": false,
     "why": [
      "liq 0 < floor 30000",
-     "vol24 35390 < 50000"
+     "vol24 38666 < 50000"
     ]
    },
    {
@@ -451,7 +333,7 @@
     "symbol": "Phantom",
     "entered": false,
     "why": [
-     "liq 5079 < floor 30000"
+     "liq 5536 < floor 30000"
     ]
    },
    {
@@ -460,8 +342,9 @@
     "entered": false,
     "why": [
      "liq 0 < floor 30000",
-     "age 0.5h outside 1-24h",
-     "vol24 36259 < 50000"
+     "age 1.0h outside 1-24h",
+     "vol24 36262 < 50000",
+     "buy/sell 1.09 < 1.1"
     ]
    },
    {
@@ -469,8 +352,25 @@
     "symbol": "ANN",
     "entered": false,
     "why": [
-     "liq 1369 < floor 30000",
+     "liq 1315 < floor 30000",
      "buy/sell 1.09 < 1.1"
+    ]
+   },
+   {
+    "id": "solana:61eCmRZFekFPiduA5g5w3AnDyk7uzgE8Dhmu5gbfpump",
+    "symbol": "WAR",
+    "entered": false,
+    "why": [
+     "liq 0 < floor 30000",
+     "vol24 12245 < 50000"
+    ]
+   },
+   {
+    "id": "solana:BHnjTE8J5G415Bcj1tFjjLPGazqLj6xPCAz1dV8EMTx4",
+    "symbol": "Win",
+    "entered": false,
+    "why": [
+     "liq 5755 < floor 30000"
     ]
    },
    {
@@ -478,7 +378,7 @@
     "symbol": "Neo",
     "entered": false,
     "why": [
-     "liq 3803 < floor 30000",
+     "liq 3709 < floor 30000",
      "buy/sell 0.71 < 1.1"
     ]
    }
