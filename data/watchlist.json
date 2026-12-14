@@ -1,0 +1,590 @@
+{
+ "version": 1,
+ "generated_ts": 1797266847.07432,
+ "candidates": [
+  {
+   "id": "solana:28qsRZYyX72qtdh56gymeyuRuj78RvyR44PAFNYKpump",
+   "symbol": "PICO",
+   "chainId": "solana",
+   "feed": "profiles+boosts",
+   "score": 3.0,
+   "reasons": [
+    "ds-boost",
+    "fresh 0.6h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 0 < floor 30000",
+    "age 0.6h outside 1-72h",
+    "vol24 34771 < 50000"
+   ],
+   "passes": false,
+   "liquidity_usd": 0.0,
+   "volume_h24": 34771.16,
+   "fdv": 1689.69,
+   "pairCreatedAt": 1797264562.0,
+   "boost_amount": 10,
+   "priceUsd": 1.689e-06,
+   "url": "https://dexscreener.com/solana/j5t3nntssdmwhnpnitnnrf4te31vzj4f248nsvnt3dqt"
+  },
+  {
+   "id": "solana:7NNUpN8wDcnmytPJq5ZBeqCWufiL5kNCh9ZBTLVwpump",
+   "symbol": "2FRENS",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 3.0,
+   "reasons": [
+    "buy-skew 4924/2354",
+    "vol>=250k",
+    "fresh 0.4h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 25290 < floor 30000",
+    "age 0.4h outside 1-72h"
+   ],
+   "passes": false,
+   "liquidity_usd": 25290.16,
+   "volume_h24": 319218.69,
+   "fdv": 162079.0,
+   "pairCreatedAt": 1797265573.0,
+   "boost_amount": 0,
+   "priceUsd": 0.000162,
+   "url": "https://dexscreener.com/solana/feqjqv6i36j3qsjy6w2okehshdqqtdh2uusfo1tr7vfz"
+  },
+  {
+   "id": "solana:BQHRuZixm7GNyYrzVwf92tayDs1kC54dQB6LoryTpump",
+   "symbol": "ZERGING",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 3.0,
+   "reasons": [
+    "buy-skew 20386/12278",
+    "vol>=250k",
+    "fresh 4.4h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 1615 < floor 30000"
+   ],
+   "passes": false,
+   "liquidity_usd": 1615.49,
+   "volume_h24": 1409389.15,
+   "fdv": 1463.0,
+   "pairCreatedAt": 1797250875.0,
+   "boost_amount": 0,
+   "priceUsd": 1.464e-06,
+   "url": "https://dexscreener.com/solana/7a8grwdpyvbnjutrxnauyym56nvhahwu47egcc2d93p3"
+  },
+  {
+   "id": "robinhood:0x439719c9BF97BE70e415DD359b2bD80F0Abc059a",
+   "symbol": "KIOKU",
+   "chainId": "robinhood",
+   "feed": "profiles",
+   "score": 2.0,
+   "reasons": [
+    "buy-skew 110/56",
+    "fresh 0.3h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 5781 < floor 30000",
+    "age 0.3h outside 1-72h",
+    "vol24 6419 < 50000"
+   ],
+   "passes": false,
+   "liquidity_usd": 5780.98,
+   "volume_h24": 6418.6,
+   "fdv": 6838.0,
+   "pairCreatedAt": 1797265874.0,
+   "boost_amount": 0,
+   "priceUsd": 6.919e-06,
+   "url": "https://dexscreener.com/robinhood/0xcafd605ab18771a8bed7aa9d245fe73c5117442b461ce8d8025904accccd9aef"
+  },
+  {
+   "id": "solana:39gH2hWtB29K8y6DRioZQzgwFKFQ8pjsib9nMX2Mpump",
+   "symbol": "unmet",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 2.0,
+   "reasons": [
+    "buy-skew 307/178",
+    "fresh 0.0h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 0 < floor 30000",
+    "age 0.0h outside 1-72h",
+    "vol24 15879 < 50000"
+   ],
+   "passes": false,
+   "liquidity_usd": 0.0,
+   "volume_h24": 15878.73,
+   "fdv": 12726.15,
+   "pairCreatedAt": 1797266686.0,
+   "boost_amount": 0,
+   "priceUsd": 1.272e-05,
+   "url": "https://dexscreener.com/solana/3iadj5s9bn4asgfaepahkrys2oueag4vjbpix6nbqm3w"
+  },
+  {
+   "id": "solana:59NoRcEBYdDHiEADvQHwLd94R48KLwJPouCwjEDcpump",
+   "symbol": "CONDUIT",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 2.0,
+   "reasons": [
+    "buy-skew 129/85",
+    "fresh 0.1h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 0 < floor 30000",
+    "age 0.1h outside 1-72h",
+    "vol24 7314 < 50000"
+   ],
+   "passes": false,
+   "liquidity_usd": 0.0,
+   "volume_h24": 7313.66,
+   "fdv": 6414.29,
+   "pairCreatedAt": 1797266658.0,
+   "boost_amount": 0,
+   "priceUsd": 6.414e-06,
+   "url": "https://dexscreener.com/solana/4lmczpfwql3vqwdbkdaatr9y2tvwtga4nzxy9ycsxaov"
+  },
+  {
+   "id": "solana:Evk3fBN2LHdsSDj1mbufFsdavmnfXTzAyi7TrPNwtbpe",
+   "symbol": "Steve",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 2.0,
+   "reasons": [
+    "vol>=250k",
+    "fresh 1.2h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 9269 < floor 30000"
+   ],
+   "passes": false,
+   "liquidity_usd": 9268.63,
+   "volume_h24": 487423.32,
+   "fdv": 22984.0,
+   "pairCreatedAt": 1797262492.0,
+   "boost_amount": 0,
+   "priceUsd": 2.3e-05,
+   "url": "https://dexscreener.com/solana/5cc4stdkxb5oxsdcdxjlaxvdwxeh3b8f9dtcpmww3ys6"
+  },
+  {
+   "id": "solana:G4DCYVjNN7AwnCQsshMhRA2kcTMNGzS4wNm6oy8hETCH",
+   "symbol": "BDOG",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 2.0,
+   "reasons": [
+    "vol>=250k",
+    "fresh 1.7h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 5211 < floor 30000"
+   ],
+   "passes": false,
+   "liquidity_usd": 5210.85,
+   "volume_h24": 720450.78,
+   "fdv": 5858.0,
+   "pairCreatedAt": 1797260643.0,
+   "boost_amount": 0,
+   "priceUsd": 5.858e-06,
+   "url": "https://dexscreener.com/solana/dktxzugbnwezynvfaakzk7kltmyovt3rwwwjqhxssxxp"
+  },
+  {
+   "id": "solana:GWdyPxmcKGGHhEiK7ErC2zGSFSNgT9Xzq4PkgEzWpump",
+   "symbol": "Chiikawa",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 2.0,
+   "reasons": [
+    "vol>=250k",
+    "fresh 2.1h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [],
+   "passes": true,
+   "liquidity_usd": 31693.76,
+   "volume_h24": 325570.22,
+   "fdv": 250925.0,
+   "pairCreatedAt": 1797259343.0,
+   "boost_amount": 0,
+   "priceUsd": 0.0002509,
+   "url": "https://dexscreener.com/solana/7vhwpggwhrdrwc3ea1rt7dx7bm93er24r1q7uutgwsmm"
+  },
+  {
+   "id": "solana:Y8hCiF9e6KZxH3sj9MTfJKiUaFVFc1t9tphq7eUpump",
+   "symbol": "STEAMPAD",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 2.0,
+   "reasons": [
+    "buy-skew 678/447",
+    "fresh 1.1h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 0 < floor 30000",
+    "vol24 27306 < 50000"
+   ],
+   "passes": false,
+   "liquidity_usd": 0.0,
+   "volume_h24": 27306.16,
+   "fdv": 1638.35,
+   "pairCreatedAt": 1797262890.0,
+   "boost_amount": 0,
+   "priceUsd": 1.638e-06,
+   "url": "https://dexscreener.com/solana/6juzuwjugaoxrzrrzkkf3vfh1gez5nyrjv5wnqn13cgc"
+  },
+  {
+   "id": "base:0xaBDC59e1305E4E6d37D189005eAA10a93f39cCCC",
+   "symbol": "COOKR",
+   "chainId": "base",
+   "feed": "profiles",
+   "score": 1.0,
+   "reasons": [
+    "fresh 1.6h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 11737 < floor 30000"
+   ],
+   "passes": false,
+   "liquidity_usd": 11737.28,
+   "volume_h24": 102335.8,
+   "fdv": 15577.0,
+   "pairCreatedAt": 1797261252.0,
+   "boost_amount": 0,
+   "priceUsd": 1.557e-05,
+   "url": "https://dexscreener.com/base/0xda951b819714192e257a91baf55eeeedd3a04862e024b3ee2050a7fcda14b695"
+  },
+  {
+   "id": "robinhood:0x0E901504891f8Ade8cA236359afa7075d0c559bf",
+   "symbol": "RIPIT",
+   "chainId": "robinhood",
+   "feed": "profiles",
+   "score": 1.0,
+   "reasons": [
+    "fresh 1.3h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 2604 < floor 30000",
+    "vol24 6293 < 50000"
+   ],
+   "passes": false,
+   "liquidity_usd": 2603.9,
+   "volume_h24": 6292.61,
+   "fdv": 2606.0,
+   "pairCreatedAt": 1797262281.0,
+   "boost_amount": 0,
+   "priceUsd": 2.605e-06,
+   "url": "https://dexscreener.com/robinhood/0x22b3568686e4be4721ba3e4a5f110bd3fc2d7849dfb85e820d1d30df7c3e4c7b"
+  },
+  {
+   "id": "robinhood:0x56b91693a0eF62bdbE0c64F60091b30650c000dC",
+   "symbol": "RH",
+   "chainId": "robinhood",
+   "feed": "profiles",
+   "score": 1.0,
+   "reasons": [
+    "fresh 2.3h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 8338 < floor 30000",
+    "vol24 43800 < 50000"
+   ],
+   "passes": false,
+   "liquidity_usd": 8337.5,
+   "volume_h24": 43799.63,
+   "fdv": 11743.0,
+   "pairCreatedAt": 1797258517.0,
+   "boost_amount": 0,
+   "priceUsd": 1.188e-05,
+   "url": "https://dexscreener.com/robinhood/0xcf2ca3330fbc550f74c20a7acc7cb354efed1df33d49f030d313f243dd5e9341"
+  },
+  {
+   "id": "robinhood:0x731087FbD34dCE182A85308bd5Ad71633656B610",
+   "symbol": "NEAP",
+   "chainId": "robinhood",
+   "feed": "profiles",
+   "score": 1.0,
+   "reasons": [
+    "fresh 0.6h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 0 < floor 30000",
+    "age 0.6h outside 1-72h",
+    "vol24 0 < 50000",
+    "buy/sell 0.00 < 1.1"
+   ],
+   "passes": false,
+   "liquidity_usd": 0.45,
+   "volume_h24": 0.0,
+   "fdv": 4351.0,
+   "pairCreatedAt": 1797264867.0,
+   "boost_amount": 0,
+   "priceUsd": 4.388e-06,
+   "url": "https://dexscreener.com/robinhood/0xa8a44fe34802bd2fd9f74a16ea2a668cd13591f19c16917b8b9e113d0d8dc940"
+  },
+  {
+   "id": "robinhood:0x8D059B48950DC9F9B7A21648cd390eCd023b7DE7",
+   "symbol": "STOCKPIT",
+   "chainId": "robinhood",
+   "feed": "profiles",
+   "score": 1.0,
+   "reasons": [
+    "fresh 1.8h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 9030 < floor 30000",
+    "vol24 22285 < 50000"
+   ],
+   "passes": false,
+   "liquidity_usd": 9030.01,
+   "volume_h24": 22285.37,
+   "fdv": 15286.0,
+   "pairCreatedAt": 1797260503.0,
+   "boost_amount": 0,
+   "priceUsd": 1.643e-05,
+   "url": "https://dexscreener.com/robinhood/0xc49de6bc10cd334dbde0d17854418d2961160213734e991844ea854554c10a95"
+  },
+  {
+   "id": "solana:17CyL18PDkUEesHcTQjRSqVDTMQtzmXAe6sppuDpump",
+   "symbol": "DRIP",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 1.0,
+   "reasons": [
+    "fresh 3.4h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 0 < floor 30000"
+   ],
+   "passes": false,
+   "liquidity_usd": 0.0,
+   "volume_h24": 121039.61,
+   "fdv": 7774.87,
+   "pairCreatedAt": 1797254747.0,
+   "boost_amount": 0,
+   "priceUsd": 7.774e-06,
+   "url": "https://dexscreener.com/solana/2yc7su2z56j5fcweandkltnwepz9qkakcyozc8xweagh"
+  },
+  {
+   "id": "solana:3uKPTCRLJP1QaTscxJ7oLu31A1XVnp3PVA7KbsYxpump",
+   "symbol": "Fork",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 1.0,
+   "reasons": [
+    "fresh 1.5h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 1386 < floor 30000",
+    "buy/sell 0.94 < 1.1"
+   ],
+   "passes": false,
+   "liquidity_usd": 1386.42,
+   "volume_h24": 78462.29,
+   "fdv": 1402.0,
+   "pairCreatedAt": 1797261452.0,
+   "boost_amount": 0,
+   "priceUsd": 1.403e-06,
+   "url": "https://dexscreener.com/solana/8tfvgpcfyxwgkhxamiehktn5xtbrrpp1gsfcu2ayr3bn"
+  },
+  {
+   "id": "solana:49owWXsLpJsJSqnYANyktJ3vQ8uLx25k4VpMjS7thiBg",
+   "symbol": "INCOME",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 1.0,
+   "reasons": [
+    "fresh 0.2h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 0 < floor 30000",
+    "age 0.2h outside 1-72h"
+   ],
+   "passes": false,
+   "liquidity_usd": 0.0,
+   "volume_h24": 90870.2,
+   "fdv": 28436.73,
+   "pairCreatedAt": 1797266148.0,
+   "boost_amount": 0,
+   "priceUsd": 2.843e-05,
+   "url": "https://dexscreener.com/solana/hotrmw4kgq9px6b2swelxrapxeuu9uex87q1wrerrwy2"
+  },
+  {
+   "id": "solana:5Zzk5smrGAsAC8t52c2tPDVanCjkne2uVd9qXAHRETCH",
+   "symbol": "ET",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 1.0,
+   "reasons": [
+    "fresh 1.6h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 0 < floor 30000",
+    "vol24 31411 < 50000"
+   ],
+   "passes": false,
+   "liquidity_usd": 0.0,
+   "volume_h24": 31411.09,
+   "fdv": 16318.87,
+   "pairCreatedAt": 1797261026.0,
+   "boost_amount": 0,
+   "priceUsd": 1.631e-05,
+   "url": "https://dexscreener.com/solana/chqmoahjrmkxlhfki5wfggvlvmxui5zw6tw4fso5dz9e"
+  },
+  {
+   "id": "solana:5dAtf9m4ibT8AExdz3RD1g6wukQz5rPtj9ovFZSzr8kZ",
+   "symbol": "SOLCAT",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 1.0,
+   "reasons": [
+    "fresh 4.3h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 12498 < floor 30000"
+   ],
+   "passes": false,
+   "liquidity_usd": 12497.57,
+   "volume_h24": 144216.43,
+   "fdv": 43678.0,
+   "pairCreatedAt": 1797251517.0,
+   "boost_amount": 0,
+   "priceUsd": 4.367e-05,
+   "url": "https://dexscreener.com/solana/68h4uf9rsjrgpa1fz8kgsedkkgb9yqjosxpbptg5vj3u"
+  },
+  {
+   "id": "solana:9c338XYQFvh1xXwrrmquwD5LudtKmhGLhDKE1DFAx927",
+   "symbol": "GOT",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 1.0,
+   "reasons": [
+    "fresh 1.4h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 0 < floor 30000",
+    "vol24 31427 < 50000"
+   ],
+   "passes": false,
+   "liquidity_usd": 0.0,
+   "volume_h24": 31427.39,
+   "fdv": 1687.6,
+   "pairCreatedAt": 1797261826.0,
+   "boost_amount": 0,
+   "priceUsd": 1.687e-06,
+   "url": "https://dexscreener.com/solana/6ozhyxcoswrkhhn69azgnzifm1fuduzmmozgqw4t8axz"
+  },
+  {
+   "id": "solana:9uTkbSjZ3G8QkKJrunQ9seS6WcdWEar7Qr8V83SZU1Wk",
+   "symbol": "PUG",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 1.0,
+   "reasons": [
+    "fresh 2.2h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 1613 < floor 30000",
+    "vol24 35591 < 50000",
+    "buy/sell 0.84 < 1.1"
+   ],
+   "passes": false,
+   "liquidity_usd": 1612.78,
+   "volume_h24": 35590.58,
+   "fdv": 1700.0,
+   "pairCreatedAt": 1797259029.0,
+   "boost_amount": 0,
+   "priceUsd": 1.699e-06,
+   "url": "https://dexscreener.com/solana/fdynci7nnhiftqfigkw8hfpzuwzjilq5tpezu69yo4yw"
+  },
+  {
+   "id": "solana:CdVAzq6Q5Uuj1dkCnF8Zawpyyn6hAspSqhQ9zuQ2node",
+   "symbol": "Node\u00b2 ",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 1.0,
+   "reasons": [
+    "fresh 0.5h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 5629 < floor 30000",
+    "age 0.5h outside 1-72h"
+   ],
+   "passes": false,
+   "liquidity_usd": 5629.4,
+   "volume_h24": 52406.96,
+   "fdv": 7633.0,
+   "pairCreatedAt": 1797265029.0,
+   "boost_amount": 0,
+   "priceUsd": 7.632e-06,
+   "url": "https://dexscreener.com/solana/5gntugbghkqkjxx6cm6pmfp8rm9x5j4zrmrcezoftqpm"
+  },
+  {
+   "id": "solana:DHoLTtC6dYryFKSnaLu81c2yUAdVmtdSUUYMRYFpump",
+   "symbol": "WAGMI",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 1.0,
+   "reasons": [
+    "fresh 2.1h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 0 < floor 30000"
+   ],
+   "passes": false,
+   "liquidity_usd": 0.0,
+   "volume_h24": 72686.74,
+   "fdv": 17815.31,
+   "pairCreatedAt": 1797259125.0,
+   "boost_amount": 0,
+   "priceUsd": 1.781e-05,
+   "url": "https://dexscreener.com/solana/4jix2jsir16q1ucgs8usj6ytrzogrr9wsrxsnftlde5c"
+  },
+  {
+   "id": "solana:FCdzPcWxGNSNE4HJLeDNQeE773vJkpJM3Bu3fGWipump",
+   "symbol": "Pulse",
+   "chainId": "solana",
+   "feed": "profiles",
+   "score": 1.0,
+   "reasons": [
+    "fresh 2.3h",
+    "fdv<=10M"
+   ],
+   "filter_fails": [
+    "liq 0 < floor 30000"
+   ],
+   "passes": false,
+   "liquidity_usd": 0.0,
+   "volume_h24": 84302.42,
+   "fdv": 12522.95,
+   "pairCreatedAt": 1797258601.0,
+   "boost_amount": 0,
+   "priceUsd": 1.252e-05,
+   "url": "https://dexscreener.com/solana/9v3lo8odtpwuwqrgmnv3daej3qkegngm72ayest5rf18"
+  }
+ ],
+ "pending_manual": []
+}

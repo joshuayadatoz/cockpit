@@ -1,0 +1,39 @@
+{
+ "version": 1,
+ "bankroll": 950.0,
+ "sparkline": [
+  {
+   "ts": 1797263327.7964153,
+   "bankroll": 925.0
+  },
+  {
+   "ts": 1797263341.5660794,
+   "bankroll": 950.0
+  },
+  {
+   "ts": 1797266819.6993406,
+   "bankroll": 950.0
+  },
+  {
+   "ts": 1797266847.07432,
+   "bankroll": 950.0
+  }
+ ],
+ "stats": {
+  "positions_open": 2,
+  "positions_closed": 2,
+  "wins": 1,
+  "losses": 1,
+  "win_rate": 0.5,
+  "avg_multiple_won": 1.0009,
+  "avg_loss_pnl": -8.7398,
+  "biggest_catch": {
+   "symbol": "$WIF",
+   "multiple": 1.0009
+  },
+  "plan_vs_hold": {
+   "plan_total_pnl": -8.7173,
+   "hold_total_pnl": -8.7173
+  }
+ }
+}

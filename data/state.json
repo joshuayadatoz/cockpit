@@ -1,0 +1,125 @@
+{
+ "version": 1,
+ "last_cycle_ts": 1797266847.07432,
+ "cycle_count": 1,
+ "feed_health": {
+  "ds": {
+   "calls": 9,
+   "errors": 0,
+   "last_ok_ts": 1797266855,
+   "last_error": null
+  },
+  "gt_pro": {
+   "calls": 0,
+   "errors": 0,
+   "last_ok_ts": null,
+   "last_error": null,
+   "key_present": false
+  }
+ },
+ "gt_pro_key_present": false,
+ "lamps_mode": "LAMP1 grey / LAMP3 APPROX",
+ "config_echo": {
+  "bankroll_start": 1000,
+  "play_size": 25,
+  "max_positions": 8,
+  "auto_select": true,
+  "max_auto_entries_per_hour": 2,
+  "gt_pro_api_key_env": "CG_PRO_API_KEY",
+  "poll_interval_sec": 3600,
+  "ds_batch_size": 10,
+  "ds_min_seconds_between_calls": 1.1,
+  "gt_min_seconds_between_calls": 4.5,
+  "http_timeout_sec": 20,
+  "user_agent": "cockpit-engine/1.0",
+  "rules": {
+   "ladder": [
+    {
+     "mult": 2.0,
+     "fraction": 0.5
+    },
+    {
+     "mult": 4.0,
+     "fraction": 0.25
+    },
+    {
+     "mult": 10.0,
+     "fraction": 0.15
+    }
+   ],
+   "moonbag_fraction": 0.1,
+   "trail_stop_pct": 0.4,
+   "stake_out_mult": 5.0,
+   "no_2x_hours": 72,
+   "expiry_days": 14,
+   "lamps": {
+    "lp_drain_pct": -0.2,
+    "top10_rise_pts": 5.0,
+    "dev_flag": "any move / holding drop",
+    "approx_liq_shrink_pct": -0.15,
+    "approx_sell_imbalance": 2.0
+   }
+  },
+  "auto_select_filters": {
+   "liquidity_floor_usd": 30000,
+   "liquidity_cap_usd": 5000000,
+   "min_pair_age_hours": 1,
+   "max_pair_age_hours": 72,
+   "min_vol_h24_usd": 50000,
+   "min_buy_sell_ratio_h24": 1.1,
+   "require_boost": false,
+   "max_per_cycle": 3
+  },
+  "data_dir": "data"
+ },
+ "bankroll": 950.0,
+ "auto_entry_ts": [
+  1797263327.7964153,
+  1797266819.6993406
+ ],
+ "log_entry": {
+  "ts": 1797266847.07432,
+  "iso": "2026-12-14T16:47:27Z",
+  "cycle": 1,
+  "positions": [
+   {
+    "id": "solana:6RLhPtPZGED9sdiwCKzhug6rej2tsL69rcPh4JHKK7cY",
+    "symbol": "POPCAT",
+    "price": 0.0531,
+    "mult": 1.0,
+    "peak": 0.0531,
+    "day": 0.04,
+    "next_rung": "r1-at-2x",
+    "lamps": {
+     "1-dev": "grey",
+     "2-lp": "green",
+     "3-holders": "green"
+    },
+    "actions": [
+     "no action (1.00x, next rung: r1-at-2x)"
+    ]
+   },
+   {
+    "id": "solana:Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH",
+    "symbol": "BDOG",
+    "price": 0.0001874,
+    "mult": 1.0,
+    "peak": 0.0001874,
+    "day": 0.0,
+    "next_rung": "r1-at-2x",
+    "lamps": {
+     "1-dev": "grey",
+     "2-lp": "green",
+     "3-holders": "green"
+    },
+    "actions": [
+     "no action (1.00x, next rung: r1-at-2x)"
+    ]
+   }
+  ],
+  "entries": [],
+  "closes": [],
+  "auto_select": [],
+  "notes": []
+ }
+}
